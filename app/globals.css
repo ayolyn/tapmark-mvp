@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #101413;
+  --color-obsidian-soft: #171D1B;
+  --color-obsidian-muted: #232B28;
+  --color-ivory: #F5F3EE;
+  --color-ivory-deep: #EAE6DC;
+  --color-sage: #B7C6B0;
+  --color-sage-deep: #2B4C3F;
+  --color-bronze: #C5A46D;
+  --color-bronze-dark: #9D7F4C;
+  --color-slate-ink: #5A625D;
+  --color-hairline: #E3E0D7;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F5F3EE;
+    color: #101413;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+/* Dribbble-inspired NFC Card & Motion System */
+@keyframes tapPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.12;
+  }
+}
+
+@keyframes nfcRipple {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes cardFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes metallicShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  45%, 100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+@keyframes scanBeam {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(380%);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tap-pulse {
+  animation: tapPulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.nfc-ripple {
+  animation: nfcRipple 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.nfc-ripple-delay-1 {
+  animation: nfcRipple 2.6s cubic-bezier(0.16, 1, 0.3, 1) 0.75s infinite;
+}
+
+.nfc-ripple-delay-2 {
+  animation: nfcRipple 2.6s cubic-bezier(0.16, 1, 0.3, 1) 1.5s infinite;
+}
+
+.card-float {
+  animation: cardFloat 5.5s ease-in-out infinite;
+}
+
+.metallic-shimmer {
+  animation: metallicShimmer 4.8s ease-in-out infinite;
+}
+
+.scan-beam {
+  animation: scanBeam 0.85s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tap-pulse,
+  .nfc-ripple,
+  .nfc-ripple-delay-1,
+  .nfc-ripple-delay-2,
+  .card-float,
+  .metallic-shimmer,
+  .scan-beam,
+  .animate-fade-up {
+    animation: none !important;
+  }
+}
