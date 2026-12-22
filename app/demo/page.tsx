@@ -68,6 +68,8 @@ const stateConfig: Record<
 
 export default function DemoPage() {
   const [state, setState] = useState<DemoState>('registered');
+  const [customLinkLabel, setCustomLinkLabel] = useState('Visit Our Linktree / Shop');
+  const [customLinkUrl, setCustomLinkUrl] = useState('https://linktr.ee/ayoclothing');
   const active = stateConfig[state];
   const StatusIcon = active.icon;
 
@@ -108,6 +110,23 @@ export default function DemoPage() {
                 {stateConfig[key].label}
               </button>
             ))}
+          </div>
+
+          <div className="mt-3 grid grid-cols-1 gap-2 border-t border-hairline pt-3 sm:grid-cols-2">
+            <input
+              type="text"
+              value={customLinkLabel}
+              onChange={(e) => setCustomLinkLabel(e.target.value)}
+              placeholder="Button label (e.g. Our Linktree)"
+              className="rounded-xl border border-hairline bg-ivory/50 px-3 py-2 text-xs outline-none focus:border-obsidian focus:bg-white"
+            />
+            <input
+              type="url"
+              value={customLinkUrl}
+              onChange={(e) => setCustomLinkUrl(e.target.value)}
+              placeholder="https://linktr.ee/yourbrand"
+              className="rounded-xl border border-hairline bg-ivory/50 px-3 py-2 text-xs outline-none focus:border-obsidian focus:bg-white"
+            />
           </div>
         </div>
 
@@ -213,6 +232,44 @@ export default function DemoPage() {
                       designed in Lagos. Each garment carries a dedicated digital
                       identity record on {BRAND.name}.
                     </p>
+                  </div>
+
+                  {/* Interactive Brand Profile & Linktree Buttons */}
+                  <div className="space-y-2 border-t border-hairline pt-4">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-ink">
+                      Official Brand Links
+                    </p>
+                    {customLinkUrl.trim() && (
+                      <a
+                        href={customLinkUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex w-full items-center justify-between rounded-xl border border-bronze/50 bg-bronze/15 px-4 py-3 text-xs font-semibold text-obsidian transition hover:bg-bronze/25"
+                      >
+                        <span>{customLinkLabel || 'Visit Brand Link'}</span>
+                        <ExternalLink className="h-3.5 w-3.5 text-bronze-dark" />
+                      </a>
+                    )}
+                    <div className="grid grid-cols-2 gap-2">
+                      <a
+                        href="https://instagram.com"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center justify-between rounded-xl border border-hairline bg-ivory/70 px-3.5 py-2.5 text-xs font-semibold text-obsidian hover:bg-ivory"
+                      >
+                        <span>Instagram</span>
+                        <ExternalLink className="h-3.5 w-3.5 text-bronze-dark" />
+                      </a>
+                      <a
+                        href="https://tiktok.com"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center justify-between rounded-xl border border-hairline bg-ivory/70 px-3.5 py-2.5 text-xs font-semibold text-obsidian hover:bg-ivory"
+                      >
+                        <span>TikTok</span>
+                        <ExternalLink className="h-3.5 w-3.5 text-bronze-dark" />
+                      </a>
+                    </div>
                   </div>
                 </div>
               </>

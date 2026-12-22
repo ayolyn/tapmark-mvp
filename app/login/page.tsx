@@ -2,16 +2,30 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Radio, ShieldCheck } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Radio,
+  ShieldCheck,
+} from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { BRAND } from '@/lib/brand';
 
+type AuthMode = 'signin' | 'signup' | 'forgot';
+
 export default function LoginPage() {
-  const [mode, setMode] = useState<'signin' | 'signup'>('signin');
+  const [mode, setMode] = useState<AuthMode>('signin');
   const [brandName, setBrandName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [message, setMessage] = useState<{ type: 'error' | 'info'; text: string } | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
+  const [message, setMessage] = useState<{
+    type: 'error' | 'info';
+    text: string;
+  } | null>(null);
   const [busy, setBusy] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -20,8 +34,27 @@ export default function LoginPage() {
     setMessage(null);
     const supabase = createClient();
 
+    if (mode === 'forgot') {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/auth/confirm?next=/reset-password`,
+      });
+      setBusy(false);
+      if (error) {
+        setMessage({ type: 'error', text: error.message });
+        return;
+      }
+      setMessage({
+        type: 'info',
+        text: 'Password reset link sent! Check your email inbox and click the link to choose a new password.',
+      });
+      return;
+    }
+
     if (mode === 'signin') {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
       setBusy(false);
       if (error) {
         setMessage({ type: 'error', text: error.message });
@@ -83,7 +116,7 @@ export default function LoginPage() {
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-ivory/70">
             Register garments, generate high-entropy NFC URLs for NTAG215 cards,
-            and monitor every customer tap with multi-tenant security.
+            add Linktree &amp; social links, and monitor every customer tap.
           </p>
 
           <ul className="mt-8 space-y-3 text-sm text-ivory/80">
@@ -107,7 +140,7 @@ export default function LoginPage() {
       </div>
 
       {/* Right Auth Form */}
-      <div className="flex flex-col items-center justify-center bg-ivory px-6 py-12 lg:col-span-7">
+      <div className="flex flex-col items-center justify-center bg-ivory px-5 py-12 lg:col-span-7">
         <div className="w-full max-w-md">
           <Link
             href="/"
@@ -118,47 +151,66 @@ export default function LoginPage() {
             <span className="text-bronze">.</span>
           </Link>
 
-          <div className="rounded-3xl border border-hairline bg-white p-8 shadow-xl shadow-obsidian/5">
-            {/* Mode Tabs */}
-            <div className="grid grid-cols-2 gap-1 rounded-xl bg-ivory p-1">
+          <div className="rounded-3xl border border-hairline bg-white p-7 shadow-xl shadow-obsidian/5 sm:p-8">
+            {mode !== 'forgot' ? (
+              <div className="grid grid-cols-2 gap-1 rounded-xl bg-ivory p-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode('signin');
+                    setMessage(null);
+                  }}
+                  className={`rounded-lg py-2 text-xs font-semibold transition ${
+                    mode === 'signin'
+                      ? 'bg-obsidian text-ivory shadow-sm'
+                      : 'text-slate-ink hover:text-obsidian'
+                  }`}
+                >
+                  Sign in
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode('signup');
+                    setMessage(null);
+                  }}
+                  className={`rounded-lg py-2 text-xs font-semibold transition ${
+                    mode === 'signup'
+                      ? 'bg-obsidian text-ivory shadow-sm'
+                      : 'text-slate-ink hover:text-obsidian'
+                  }`}
+                >
+                  Create brand account
+                </button>
+              </div>
+            ) : (
               <button
                 type="button"
                 onClick={() => {
                   setMode('signin');
                   setMessage(null);
                 }}
-                className={`rounded-lg py-2 text-xs font-semibold transition ${
-                  mode === 'signin'
-                    ? 'bg-obsidian text-ivory shadow-sm'
-                    : 'text-slate-ink hover:text-obsidian'
-                }`}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-ink hover:text-obsidian"
               >
-                Sign in
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Back to sign in
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMode('signup');
-                  setMessage(null);
-                }}
-                className={`rounded-lg py-2 text-xs font-semibold transition ${
-                  mode === 'signup'
-                    ? 'bg-obsidian text-ivory shadow-sm'
-                    : 'text-slate-ink hover:text-obsidian'
-                }`}
-              >
-                Create brand account
-              </button>
-            </div>
+            )}
 
             <div className="mt-6">
               <h2 className="font-display text-2xl font-bold tracking-tight text-obsidian">
-                {mode === 'signin' ? 'Welcome back' : 'Launch your workspace'}
+                {mode === 'signin'
+                  ? 'Welcome back'
+                  : mode === 'signup'
+                    ? 'Launch your workspace'
+                    : 'Reset your password'}
               </h2>
               <p className="mt-1 text-sm text-slate-ink">
                 {mode === 'signin'
                   ? 'Sign in to manage products, NFC tags, and verification activity.'
-                  : 'Your isolated brand workspace is created automatically.'}
+                  : mode === 'signup'
+                    ? 'Your isolated brand workspace is created automatically.'
+                    : 'Enter your account email and we will send you a secure reset link.'}
               </p>
             </div>
 
@@ -195,21 +247,55 @@ export default function LoginPage() {
                 />
               </div>
 
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-obsidian">
-                  Password
-                </label>
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
-                  placeholder="Minimum 8 characters"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-hairline bg-ivory/40 px-3.5 py-2.5 text-sm text-obsidian outline-none transition focus:border-obsidian focus:bg-white"
-                />
-              </div>
+              {mode !== 'forgot' && (
+                <div>
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <label className="block text-xs font-semibold text-obsidian">
+                      Password
+                    </label>
+                    {mode === 'signin' && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMode('forgot');
+                          setMessage(null);
+                        }}
+                        className="text-xs font-semibold text-bronze-dark hover:text-obsidian"
+                      >
+                        Forgot password?
+                      </button>
+                    )}
+                  </div>
+                  <div className="relative">
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      required
+                      minLength={8}
+                      autoComplete={
+                        mode === 'signin' ? 'current-password' : 'new-password'
+                      }
+                      placeholder="Minimum 8 characters"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="w-full rounded-xl border border-hairline bg-ivory/40 py-2.5 pl-3.5 pr-11 text-sm text-obsidian outline-none transition focus:border-obsidian focus:bg-white"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((v) => !v)}
+                      aria-label={
+                        showPassword ? 'Hide password' : 'Show password'
+                      }
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-ink transition hover:bg-ivory hover:text-obsidian"
+                    >
+                      {showPassword ? (
+                        <EyeOff className="h-4 w-4" />
+                      ) : (
+                        <Eye className="h-4 w-4" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+              )}
 
               <button
                 type="submit"
@@ -220,7 +306,9 @@ export default function LoginPage() {
                   ? 'Please wait…'
                   : mode === 'signin'
                     ? 'Sign in to workspace'
-                    : 'Create brand workspace'}
+                    : mode === 'signup'
+                      ? 'Create brand workspace'
+                      : 'Send reset link'}
                 {!busy && <ArrowRight className="h-4 w-4 text-bronze" />}
               </button>
             </form>

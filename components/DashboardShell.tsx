@@ -35,10 +35,12 @@ const workspaceNav = [
 export default function DashboardShell({
   brandName,
   userEmail,
+  isPlatformAdmin = false,
   children,
 }: {
   brandName: string;
   userEmail: string;
+  isPlatformAdmin?: boolean;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -129,6 +131,16 @@ export default function DashboardShell({
               </Link>
             );
           })}
+          {isPlatformAdmin && (
+            <Link
+              href="/admin"
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 flex items-center gap-3 rounded-xl border border-bronze/35 bg-bronze/15 px-3 py-2.5 text-sm font-semibold text-bronze transition hover:bg-bronze/25"
+            >
+              <ShieldCheck className="h-4 w-4" />
+              Platform Admin
+            </Link>
+          )}
         </nav>
       </div>
 

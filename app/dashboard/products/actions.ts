@@ -19,6 +19,7 @@ const productSchema = z.object({
   material_info: z.string().trim().max(500).optional(),
   care_instructions: z.string().trim().max(500).optional(),
   image_url: z.string().trim().url().optional().or(z.literal('')),
+  product_url: z.string().trim().url().optional().or(z.literal('')),
 });
 
 export async function createProduct(formData: FormData) {
@@ -32,6 +33,7 @@ export async function createProduct(formData: FormData) {
     material_info: formData.get('material_info') || undefined,
     care_instructions: formData.get('care_instructions') || undefined,
     image_url: formData.get('image_url') || '',
+    product_url: formData.get('product_url') || '',
   });
 
   if (!parsed.success) {
@@ -51,6 +53,7 @@ export async function createProduct(formData: FormData) {
       material_info: parsed.data.material_info || null,
       care_instructions: parsed.data.care_instructions || null,
       image_url: parsed.data.image_url || null,
+      product_url: parsed.data.product_url || null,
       status: 'published',
       created_by: workspace.user.id,
     })

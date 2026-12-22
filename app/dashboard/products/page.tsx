@@ -179,12 +179,24 @@ export default async function ProductsPage({
             />
           </div>
 
-          <div className="md:col-span-2 lg:col-span-3">
+          <div className="md:col-span-2 lg:col-span-2">
             <ImageUploadField
               name="image_url"
               label="Product Photo (upload or paste URL)"
               organizationId={workspace.organizationId}
               folder="products"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1.5 block text-xs font-semibold text-obsidian">
+              Product / Shop Link (optional)
+            </label>
+            <input
+              name="product_url"
+              type="url"
+              placeholder="https://yourstore.com/ayo-001"
+              className="w-full rounded-xl border border-hairline bg-ivory/40 px-3.5 py-2.5 text-sm outline-none focus:border-obsidian focus:bg-white"
             />
           </div>
 

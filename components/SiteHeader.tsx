@@ -52,7 +52,7 @@ export default function SiteHeader() {
             Sign in
           </Link>
           <Link
-            href="/login"
+            href="/dashboard"
             className="hidden items-center gap-2 rounded-xl bg-obsidian px-4 py-2.5 text-sm font-semibold text-ivory transition hover:bg-obsidian-soft sm:inline-flex"
           >
             Open workspace
@@ -94,7 +94,7 @@ export default function SiteHeader() {
               Sign in
             </Link>
             <Link
-              href="/login"
+              href="/dashboard"
               onClick={() => setOpen(false)}
               className="flex items-center justify-center gap-1.5 rounded-xl bg-obsidian py-2.5 text-xs font-semibold text-ivory"
             >

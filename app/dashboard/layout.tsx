@@ -11,7 +11,11 @@ export default async function DashboardLayout({
     workspace.brandProfile?.display_name || workspace.organizationName;
 
   return (
-    <DashboardShell brandName={displayName} userEmail={workspace.user.email}>
+    <DashboardShell
+      brandName={displayName}
+      userEmail={workspace.user.email}
+      isPlatformAdmin={workspace.isPlatformAdmin}
+    >
       {children}
     </DashboardShell>
   );
