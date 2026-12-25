@@ -7,7 +7,7 @@ import { BRAND } from '@/lib/brand';
 
 const navLinks = [
   { href: '/#how-it-works', label: 'How it works' },
-  { href: '/#pricing', label: 'Pricing' },
+  { href: '/pricing', label: 'Pricing' },
   { href: '/resources', label: 'Guides' },
 ];
 

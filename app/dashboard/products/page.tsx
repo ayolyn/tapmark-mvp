@@ -242,8 +242,90 @@ export default async function ProductsPage({
             </p>
           </div>
         ) : (
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full text-left text-xs">
+          <>
+            {/* Mobile Stacked Product Cards */}
+            <div className="mt-4 space-y-3 md:hidden">
+              {productList.map((p) => {
+                const col =
+                  p.collections && !Array.isArray(p.collections)
+                    ? (p.collections as { name: string }).name
+                    : null;
+                return (
+                  <div
+                    key={p.id}
+                    className="rounded-2xl border border-hairline bg-ivory/40 p-4"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
+                        {p.image_url ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={p.image_url}
+                            alt={p.name}
+                            className="h-11 w-11 shrink-0 rounded-xl border border-hairline object-cover"
+                          />
+                        ) : (
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-slate-ink ring-1 ring-hairline">
+                            <Package className="h-4 w-4" />
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-bold text-obsidian">
+                            {p.name}
+                          </p>
+                          <p className="font-mono text-[11px] font-semibold text-slate-ink">
+                            {p.product_ref} · {p.category}
+                          </p>
+                        </div>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold capitalize ${
+                          p.status === 'published'
+                            ? 'bg-sage/35 text-sage-deep'
+                            : p.status === 'archived'
+                              ? 'bg-neutral-100 text-neutral-600'
+                              : 'bg-bronze/20 text-bronze-dark'
+                        }`}
+                      >
+                        {p.status}
+                      </span>
+                    </div>
+
+                    <div className="mt-3 flex items-center justify-between border-t border-hairline/80 pt-3">
+                      <span className="text-[11px] text-slate-ink">
+                        {col || 'No collection'}
+                      </span>
+                      <form action={updateProductStatus}>
+                        <input type="hidden" name="product_id" value={p.id} />
+                        {p.status !== 'published' ? (
+                          <button
+                            type="submit"
+                            name="status"
+                            value="published"
+                            className="rounded-lg border border-sage bg-sage/20 px-3 py-1.5 text-[11px] font-semibold text-sage-deep"
+                          >
+                            Publish
+                          </button>
+                        ) : (
+                          <button
+                            type="submit"
+                            name="status"
+                            value="archived"
+                            className="rounded-lg border border-hairline bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-ink"
+                          >
+                            Archive
+                          </button>
+                        )}
+                      </form>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Product Table */}
+            <div className="mt-4 hidden overflow-x-auto md:block">
+              <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-hairline text-[11px] font-semibold uppercase tracking-wider text-slate-ink">
                   <th className="py-3 pr-4">Product</th>
@@ -331,7 +413,8 @@ export default async function ProductsPage({
                 })}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
       </div>
     </div>

@@ -151,8 +151,56 @@ export default async function VerificationPage() {
             verification events appear here.
           </p>
         ) : (
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full text-left text-xs">
+          <>
+            {/* Mobile Scan Event Cards */}
+            <div className="mt-4 space-y-2.5 md:hidden">
+              {eventList.map((e) => {
+                const p =
+                  e.products && !Array.isArray(e.products)
+                    ? (e.products as { name: string; product_ref: string })
+                    : null;
+                const t =
+                  e.nfc_tags && !Array.isArray(e.nfc_tags)
+                    ? (e.nfc_tags as { tag_label: string | null; chip_type: string })
+                    : null;
+                return (
+                  <div
+                    key={e.id}
+                    className="rounded-xl border border-hairline bg-ivory/40 p-3.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="truncate text-xs font-bold text-obsidian">
+                        {p?.name || 'Product'}{' '}
+                        {p?.product_ref && (
+                          <span className="font-mono text-[11px] font-normal text-slate-ink">
+                            ({p.product_ref})
+                          </span>
+                        )}
+                      </p>
+                      <span
+                        className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold capitalize ${
+                          e.result === 'registered'
+                            ? 'bg-sage/35 text-sage-deep'
+                            : e.result === 'suspicious'
+                              ? 'bg-amber-100 text-amber-900'
+                              : 'bg-red-50 text-red-700'
+                        }`}
+                      >
+                        {e.result}
+                      </span>
+                    </div>
+                    <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-slate-ink">
+                      <span>{t?.tag_label || t?.chip_type || 'NFC'} · {e.device_category.toUpperCase()}</span>
+                      <span>{new Date(e.created_at).toLocaleDateString()}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Scan Log Table */}
+            <div className="mt-4 hidden overflow-x-auto md:block">
+              <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-hairline text-[11px] font-semibold uppercase tracking-wider text-slate-ink">
                   <th className="py-3 pr-4">Time</th>
@@ -209,7 +257,8 @@ export default async function VerificationPage() {
                 })}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
       </div>
 

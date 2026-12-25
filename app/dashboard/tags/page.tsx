@@ -58,8 +58,95 @@ export default async function TagsPage() {
             </p>
           </div>
         ) : (
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full text-left text-xs">
+          <>
+            {/* Mobile Stacked Tag Cards */}
+            <div className="mt-4 space-y-3 md:hidden">
+              {tagList.map((t) => {
+                const assignment = Array.isArray(t.tag_assignments)
+                  ? t.tag_assignments[0]
+                  : null;
+                const rawProducts = assignment?.products;
+                const p = (
+                  Array.isArray(rawProducts) ? rawProducts[0] : rawProducts
+                ) as { name?: string; product_ref?: string } | null | undefined;
+                return (
+                  <div
+                    key={t.id}
+                    className="rounded-2xl border border-hairline bg-ivory/40 p-4"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <p className="font-mono text-xs font-bold text-obsidian">
+                          {t.tag_label || t.id.slice(0, 8)}
+                        </p>
+                        <p className="mt-0.5 text-sm font-semibold text-obsidian">
+                          {p?.name || 'Unassigned'}{' '}
+                          {p?.product_ref && (
+                            <span className="font-mono text-[11px] text-slate-ink">
+                              ({p.product_ref})
+                            </span>
+                          )}
+                        </p>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold capitalize ${
+                          t.status === 'assigned'
+                            ? 'bg-sage/35 text-sage-deep'
+                            : t.status === 'flagged'
+                              ? 'bg-amber-100 text-amber-900'
+                              : 'bg-red-50 text-red-700'
+                        }`}
+                      >
+                        {t.status === 'assigned' ? 'Active' : t.status}
+                      </span>
+                    </div>
+
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-hairline/80 pt-3">
+                      <span className="font-mono text-[11px] text-slate-ink">
+                        {t.chip_type} · {new Date(t.created_at).toLocaleDateString()}
+                      </span>
+                      <form action={updateTagStatus} className="inline-flex gap-1.5">
+                        <input type="hidden" name="tag_id" value={t.id} />
+                        {t.status !== 'assigned' && (
+                          <button
+                            type="submit"
+                            name="status"
+                            value="assigned"
+                            className="rounded-lg border border-sage bg-sage/20 px-2.5 py-1 text-[11px] font-semibold text-sage-deep"
+                          >
+                            Reactivate
+                          </button>
+                        )}
+                        {t.status !== 'flagged' && (
+                          <button
+                            type="submit"
+                            name="status"
+                            value="flagged"
+                            className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800"
+                          >
+                            Flag
+                          </button>
+                        )}
+                        {t.status !== 'revoked' && (
+                          <button
+                            type="submit"
+                            name="status"
+                            value="revoked"
+                            className="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-700"
+                          >
+                            Revoke
+                          </button>
+                        )}
+                      </form>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Tag Table */}
+            <div className="mt-4 hidden overflow-x-auto md:block">
+              <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-hairline text-[11px] font-semibold uppercase tracking-wider text-slate-ink">
                   <th className="py-3 pr-4">Tag Label</th>
@@ -154,7 +241,8 @@ export default async function TagsPage() {
                 })}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
       </div>
 
