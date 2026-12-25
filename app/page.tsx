@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Check, Radio, ShieldAlert } from 'lucide-react';
 import { BRAND } from '@/lib/brand';
 import SiteHeader from '@/components/SiteHeader';
-import NfcHangtagHero from '@/components/NfcHangtagHero';
+import ScrollCinemaStage from '@/components/ScrollCinemaStage';
 import VisualThreeStepFlow from '@/components/VisualThreeStepFlow';
 
 const pricingPlans = [
@@ -51,7 +51,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090B0A] text-ivory">
+    <div className="min-h-screen bg-[#070908] text-ivory">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -59,10 +59,10 @@ export default function HomePage() {
 
       <SiteHeader dark />
 
-      {/* 1. Interactive 3D Physical NFC Hangtag → Phone Tap Hero */}
-      <NfcHangtagHero />
+      {/* 1. Pinned 380vh Scroll-Scrubbed Cinema Stage (Collar Tag → Phone Tap → Live Passport) */}
+      <ScrollCinemaStage />
 
-      {/* 2. Minimal 3-Step Visual Product Flow */}
+      {/* 2. Real Photography Collar Tag Formats (Smart Hang Tags vs Smart Sewn Collar Labels) */}
       <VisualThreeStepFlow />
 
       {/* 3. Compact Pricing + Honest Hardware Disclosure */}
@@ -146,7 +146,7 @@ export default function HomePage() {
       </section>
 
       {/* Minimal Footer */}
-      <footer className="border-t border-white/10 bg-[#090B0A] py-8">
+      <footer className="border-t border-white/10 bg-[#070908] py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-xs text-ivory/55 sm:flex-row sm:px-8">
           <div className="flex items-center gap-2 font-editorial font-extrabold text-white">
             <Radio className="h-4 w-4 text-bronze" />
