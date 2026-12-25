@@ -6,7 +6,7 @@ import { ArrowRight, Menu, Radio, X } from 'lucide-react';
 import { BRAND } from '@/lib/brand';
 
 const navLinks = [
-  { href: '/#story', label: '01/50 Story' },
+  { href: '/#how-it-works', label: 'How it works' },
   { href: '/#pricing', label: 'Pricing' },
   { href: '/resources', label: 'Guides' },
 ];

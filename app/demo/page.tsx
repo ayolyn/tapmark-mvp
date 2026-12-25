@@ -80,10 +80,10 @@ const stateConfig: Record<
 export default function DemoPage() {
   const [state, setState] = useState<DemoState>('registered');
   const [customLinkLabel, setCustomLinkLabel] = useState(
-    'Visit Our Linktree / Next Drop'
+    'Visit Brand Linktree / Store'
   );
   const [customLinkUrl, setCustomLinkUrl] = useState(
-    'https://linktr.ee/ekoformstudio'
+    'https://linktr.ee/atelier01'
   );
   const active = stateConfig[state];
   const StatusIcon = active.icon;
@@ -159,14 +159,14 @@ export default function DemoPage() {
           <div className="flex items-center justify-between bg-obsidian-soft px-6 py-5 text-ivory">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-bronze/40 bg-obsidian font-editorial text-sm font-extrabold text-bronze">
-                EF
+                A1
               </div>
               <div>
                 <p className="font-editorial text-sm font-extrabold uppercase tracking-tight text-white">
-                  EKO FORM STUDIO
+                  ATELIER 01
                 </p>
                 <p className="text-[11px] text-ivory/60">
-                  Fictional Streetwear Demo
+                  Interactive Product Demo
                 </p>
               </div>
             </div>
@@ -191,13 +191,13 @@ export default function DemoPage() {
                 <div className="mt-5 flex h-44 flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-obsidian via-obsidian-soft to-obsidian-muted p-6 text-center text-ivory">
                   <span className="inline-flex items-center gap-1 rounded-full border border-bronze/40 bg-bronze/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-bronze">
                     <Sparkles className="h-3 w-3" />
-                    Night Shift · Edition 01 / 50
+                    First Edition · 01 / 50
                   </span>
                   <h1 className="font-editorial mt-3 text-3xl font-extrabold tracking-tight">
-                    Night Shift Tee
+                    Heavyweight Tee
                   </h1>
                   <p className="mt-1 text-xs text-ivory/70">
-                    Heavyweight 300gsm box-fit silhouette · Lagos
+                    300gsm organic combed cotton · Structured box fit
                   </p>
                 </div>
 
@@ -208,7 +208,7 @@ export default function DemoPage() {
                       Product Reference
                     </p>
                     <p className="mt-1 font-mono text-sm font-bold text-obsidian">
-                      EKO-001
+                      AT-001
                     </p>
                   </div>
                   <div>
@@ -243,8 +243,8 @@ export default function DemoPage() {
                       Designer&apos;s Note
                     </h2>
                     <p className="mt-1.5 text-sm leading-relaxed text-obsidian/85">
-                      &ldquo;Cut for warm Lagos nights and loud rooms. Every
-                      stitch on this 50-piece run carries our archive mark.&rdquo;
+                      &ldquo;Cut from custom-milled 300gsm organic cotton. Every
+                      numbered piece carries a permanent digital record.&rdquo;
                     </p>
                   </div>
 

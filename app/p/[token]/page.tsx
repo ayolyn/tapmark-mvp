@@ -131,7 +131,7 @@ export default async function ProductVerificationPage({
           }
         : {
             badge: 'Registered in Product Database',
-            sticker: 'THIS ONE GET STORY',
+            sticker: 'REGISTERED RECORD',
             headline: 'This tag is registered to this product in our database.',
             tone: 'border-sage bg-sage/30 text-sage-deep',
             stickerTone: 'bg-bronze text-obsidian',
