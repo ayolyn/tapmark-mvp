@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   CheckCircle2,
@@ -9,75 +10,94 @@ import {
   ExternalLink,
   Radio,
   ShieldAlert,
+  Smartphone,
   Wifi,
   XCircle,
 } from 'lucide-react';
 
-type TapState = 'idle' | 'scanning' | 'registered' | 'flagged' | 'revoked';
+type TapState = 'scanning' | 'registered' | 'flagged' | 'revoked';
+
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function NfcHangtagHero() {
   const [state, setState] = useState<TapState>('registered');
-  const [tilt, setTilt] = useState({ rx: 4, ry: -8, gx: 50, gy: 35 });
+  const [rippleKey, setRippleKey] = useState(0);
 
-  function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width;
-    const y = (e.clientY - rect.top) / rect.height;
-    setTilt({
-      rx: (0.5 - y) * 18,
-      ry: (x - 0.5) * 22,
-      gx: Math.round(x * 100),
-      gy: Math.round(y * 100),
-    });
-  }
+  // Automatic living NFC tap loop so animation is unmistakably alive on mobile & desktop
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setState((prev) => {
+        if (prev === 'flagged' || prev === 'revoked') return prev;
+        setRippleKey((k) => k + 1);
+        return 'scanning';
+      });
+    }, 5200);
+    return () => clearInterval(interval);
+  }, []);
 
-  function handlePointerLeave() {
-    setTilt({ rx: 4, ry: -8, gx: 50, gy: 35 });
-  }
+  useEffect(() => {
+    if (state !== 'scanning') return;
+    const t = setTimeout(() => setState('registered'), 1100);
+    return () => clearTimeout(t);
+  }, [state]);
 
   function triggerTap() {
+    setRippleKey((k) => k + 1);
     setState('scanning');
-    setTimeout(() => {
-      setState('registered');
-    }, 750);
   }
 
   return (
     <section className="relative flex min-h-[92svh] items-center overflow-hidden bg-[#090B0A] text-ivory">
-      {/* Subtle architectural dark-studio radial light */}
-      <div className="pointer-events-none absolute -right-24 top-1/4 h-[520px] w-[520px] rounded-full bg-bronze/12 blur-[120px]" />
-      <div className="pointer-events-none absolute -left-24 bottom-0 h-[360px] w-[360px] rounded-full bg-sage/8 blur-[120px]" />
+      {/* Subtle architectural dark-studio glow */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ opacity: [0.35, 0.65, 0.35], scale: [1, 1.08, 1] }}
+        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -right-24 top-1/4 h-[480px] w-[480px] rounded-full bg-bronze/15 blur-[120px]"
+      />
+      <div className="pointer-events-none absolute -left-24 bottom-0 h-[340px] w-[340px] rounded-full bg-sage/10 blur-[120px]" />
 
-      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:py-20">
-        {/* Left: Ultra-minimal luxury-editorial typography with staggered delays */}
+      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:py-20">
+        {/* Left: Staggered Framer Motion editorial typography */}
         <div className="lg:col-span-6">
-          <p className="animate-fade-up font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-bronze">
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: EASE }}
+            className="font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-bronze"
+          >
             Physical Products · Digital Identity
-          </p>
+          </motion.p>
 
-          <h1
-            className="font-editorial animate-fade-up mt-5 text-4xl font-extrabold leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-[4.1rem]"
-            style={{ animationDelay: '120ms' }}
+          <motion.h1
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.12, ease: EASE }}
+            className="font-editorial mt-5 text-4xl font-extrabold leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-[4.1rem]"
           >
-            One tap.
-            <span className="block text-ivory/55">Verified identity.</span>
-          </h1>
+            One tap at the collar.
+            <span className="block text-ivory/50">Verified identity.</span>
+          </motion.h1>
 
-          <p
-            className="animate-fade-up mt-6 max-w-md text-base leading-relaxed text-ivory/65"
-            style={{ animationDelay: '240ms' }}
+          <motion.p
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.24, ease: EASE }}
+            className="mt-6 max-w-md text-base leading-relaxed text-ivory/65"
           >
-            Smart NFC tags for fashion and physical products. Instant mobile
-            verification—no app required.
-          </p>
+            Smart NFC hang tags and woven collar labels. Customers tap with any
+            phone—no app required.
+          </motion.p>
 
-          <div
-            className="animate-fade-up mt-9 flex flex-wrap items-center gap-3.5"
-            style={{ animationDelay: '360ms' }}
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.36, ease: EASE }}
+            className="mt-8 flex flex-wrap items-center gap-3.5"
           >
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-2 rounded-full bg-bronze px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.14em] text-obsidian shadow-lg shadow-bronze/15 transition hover:bg-bronze/90"
+              className="inline-flex items-center gap-2 rounded-full bg-bronze px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.14em] text-obsidian shadow-lg shadow-bronze/20 transition hover:bg-bronze/90"
             >
               Start free
               <ArrowRight className="h-4 w-4" />
@@ -88,156 +108,188 @@ export default function NfcHangtagHero() {
             >
               Interactive demo
             </Link>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Right: Interactive 3D Physical NFC Garment Hangtag -> Phone Tap */}
-        <div
-          className="animate-fade-up lg:col-span-6"
-          style={{ animationDelay: '220ms' }}
+        {/* Right: Collar-Mounted NFC Tag + Auto-Animated Phone Tap Choreography */}
+        <motion.div
+          initial={{ opacity: 0, y: 34, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
+          className="lg:col-span-6"
         >
-          <div className="relative mx-auto flex max-w-md flex-col items-center">
-            {/* Hangtag Cord & Brass Grommet */}
-            <div className="h-8 w-[1.5px] bg-gradient-to-b from-transparent via-bronze/60 to-bronze/90" />
+          <div className="relative mx-auto max-w-md overflow-hidden rounded-[2rem] border border-white/12 bg-[#121614] shadow-[0_32px_90px_rgba(0,0,0,0.7)]">
+            {/* Top Collar Visual Band (Real Photography Backdrop + Swinging Collar Tag) */}
+            <div className="relative h-64 overflow-hidden border-b border-white/10">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/photos/collar-tag.jpg"
+                alt="Real garment collar fabric with branding tag"
+                className="h-full w-full object-cover opacity-55"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-[#121614]" />
 
-            {/* 3D Tilt Matte-Obsidian Garment Hangtag */}
-            <div
-              className="card-float relative z-20 w-[84%] sm:w-[78%]"
-              style={{ perspective: '1200px' }}
-            >
-              <div
-                onPointerMove={handlePointerMove}
-                onPointerLeave={handlePointerLeave}
-                onClick={triggerTap}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    triggerTap();
-                  }
-                }}
-                aria-label="Interactive 3D NFC garment hangtag — click to simulate phone tap"
-                style={{
-                  transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-                  transition:
-                    tilt.rx === 4 && tilt.ry === -8
-                      ? 'transform 600ms cubic-bezier(0.16, 1, 0.3, 1)'
-                      : 'transform 70ms linear',
-                }}
-                className="group relative cursor-pointer overflow-hidden rounded-2xl border border-bronze/40 bg-gradient-to-br from-[#1C2220] via-[#101413] to-[#080A09] p-5 text-ivory shadow-[0_30px_70px_rgba(0,0,0,0.65)] select-none"
-              >
-                {/* Brass eyelet hole */}
-                <div className="mx-auto mb-4 flex h-4 w-4 items-center justify-center rounded-full border border-bronze/70 bg-[#090B0A] shadow-inner" />
-
-                {/* Pointer-tracked metallic reflection */}
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-75 transition-opacity duration-300 group-hover:opacity-100"
-                  style={{
-                    background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(197, 164, 109, 0.25), transparent 55%)`,
-                  }}
-                />
-                {/* Diagonal metallic sheen */}
-                <div className="metallic-shimmer pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-bronze/20 to-transparent" />
-
-                <div className="relative flex items-start justify-between">
-                  <div>
-                    <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.24em] text-bronze">
-                      SMART GARMENT TAG
-                    </p>
-                    <p className="font-editorial mt-1 text-base font-extrabold tracking-tight text-white">
-                      ATELIER 01
-                    </p>
-                  </div>
-
-                  {/* Concentric NFC wave ripples */}
-                  <div className="relative flex h-10 w-10 items-center justify-center">
-                    <span className="nfc-ripple pointer-events-none absolute inset-0 rounded-full border border-bronze/65" />
-                    <span className="nfc-ripple-delay-1 pointer-events-none absolute inset-0 rounded-full border border-sage/45" />
-                    <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-bronze/20 text-bronze ring-1 ring-bronze/50">
-                      <Wifi className="h-3.5 w-3.5 rotate-90" />
-                    </span>
-                  </div>
-                </div>
-
-                <div className="relative mt-5 flex items-center justify-between border-t border-white/10 pt-3.5">
-                  <div className="flex items-center gap-2">
-                    <span className="flex h-7 w-9 items-center justify-center rounded border border-bronze/45 bg-bronze/15">
-                      <Cpu className="h-3.5 w-3.5 text-bronze" />
-                    </span>
-                    <span className="font-mono text-[11px] font-bold text-white">
-                      NTAG215 · 01/50
-                    </span>
-                  </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-bronze px-2.5 py-1 font-mono text-[9px] font-extrabold uppercase tracking-wider text-obsidian transition group-hover:scale-105">
-                    <Radio className="h-2.5 w-2.5" />
-                    Tap Tag
-                  </span>
-                </div>
+              {/* Sewn Collar Neckline Label Pill */}
+              <div className="absolute left-1/2 top-4 -translate-x-1/2 rounded-md border border-white/20 bg-black/75 px-3.5 py-1 font-mono text-[10px] font-bold tracking-[0.24em] text-ivory/85 backdrop-blur-md">
+                COLLAR LABEL · NFC INSIDE
               </div>
-            </div>
 
-            {/* Connected Mobile Verification Card Below */}
-            <div className="relative z-10 -mt-5 w-full rounded-3xl border border-white/12 bg-[#131816] px-5 pb-5 pt-9 shadow-2xl">
-              {state === 'scanning' ? (
-                <div className="relative flex h-44 flex-col items-center justify-center overflow-hidden rounded-2xl bg-black/50 text-center">
-                  <div className="scan-beam pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-transparent via-bronze/35 to-transparent" />
-                  <Wifi className="h-6 w-6 rotate-90 text-bronze" />
-                  <p className="mt-3 font-mono text-xs text-ivory/80">
-                    Reading NFC tag…
-                  </p>
-                </div>
-              ) : (
-                <div
-                  key={state}
-                  className="animate-fade-up rounded-2xl bg-ivory p-4 text-obsidian"
+              {/* Swinging Hang Tag Suspended from the Collar */}
+              <div className="absolute left-1/2 top-11 flex -translate-x-1/2 flex-col items-center">
+                <div className="h-5 w-[1.5px] bg-bronze/80" />
+                <motion.button
+                  type="button"
+                  onClick={triggerTap}
+                  animate={{ rotate: [-2.5, 2.5, -2.5] }}
+                  transition={{
+                    duration: 4.4,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
+                  whileTap={{ scale: 0.96 }}
+                  style={{ transformOrigin: 'top center' }}
+                  className="group relative w-56 cursor-pointer overflow-hidden rounded-2xl border border-bronze/50 bg-gradient-to-br from-[#1C2220] via-[#101413] to-[#080A09] p-4 text-left text-ivory shadow-2xl"
                 >
-                  <div
-                    className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold ${
-                      state === 'revoked'
-                        ? 'border-red-200 bg-red-50 text-red-800'
-                        : state === 'flagged'
-                          ? 'border-amber-200 bg-amber-50 text-amber-900'
-                          : 'border-sage bg-sage/35 text-sage-deep'
-                    }`}
-                  >
-                    {state === 'revoked' ? (
-                      <XCircle className="h-4 w-4 shrink-0" />
-                    ) : state === 'flagged' ? (
-                      <ShieldAlert className="h-4 w-4 shrink-0" />
-                    ) : (
-                      <CheckCircle2 className="h-4 w-4 shrink-0" />
-                    )}
-                    <span>
-                      {state === 'revoked'
-                        ? 'Tag deactivated by brand'
-                        : state === 'flagged'
-                          ? 'Unusual scan activity flagged'
-                          : 'Registered in product database'}
-                    </span>
-                  </div>
+                  <div className="metallic-shimmer pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-bronze/25 to-transparent" />
 
-                  <div className="mt-3 flex items-center justify-between">
+                  <div className="relative flex items-center justify-between">
                     <div>
-                      <p className="font-editorial text-lg font-extrabold text-obsidian">
-                        Heavyweight Tee
+                      <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-bronze">
+                        COLLAR HANG TAG
                       </p>
-                      <p className="font-mono text-[11px] text-slate-ink">
-                        REF AT-001 · EDITION 01/50 · DEMO
+                      <p className="font-editorial mt-0.5 text-sm font-extrabold text-white">
+                        ATELIER 01
                       </p>
                     </div>
-                    <Link
-                      href="/demo"
-                      className="inline-flex items-center gap-1 rounded-lg bg-obsidian px-3 py-1.5 text-[11px] font-semibold text-ivory hover:bg-obsidian-soft"
-                    >
-                      Open
-                      <ExternalLink className="h-3 w-3 text-bronze" />
-                    </Link>
+                    <div className="relative flex h-9 w-9 items-center justify-center">
+                      <motion.span
+                        key={`r1-${rippleKey}`}
+                        initial={{ scale: 0.6, opacity: 0.85 }}
+                        animate={{ scale: 2.4, opacity: 0 }}
+                        transition={{ duration: 1.4, ease: 'easeOut' }}
+                        className="pointer-events-none absolute inset-0 rounded-full border border-bronze"
+                      />
+                      <motion.span
+                        key={`r2-${rippleKey}`}
+                        initial={{ scale: 0.6, opacity: 0.7 }}
+                        animate={{ scale: 2.8, opacity: 0 }}
+                        transition={{
+                          duration: 1.6,
+                          delay: 0.2,
+                          ease: 'easeOut',
+                        }}
+                        className="pointer-events-none absolute inset-0 rounded-full border border-sage/80"
+                      />
+                      <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-bronze/20 text-bronze ring-1 ring-bronze/50">
+                        <Wifi className="h-3.5 w-3.5 rotate-90" />
+                      </span>
+                    </div>
                   </div>
-                </div>
-              )}
 
-              {/* Subtle state toggle */}
+                  <div className="relative mt-3.5 flex items-center justify-between border-t border-white/10 pt-2.5">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-ivory/80">
+                      <Cpu className="h-3 w-3 text-bronze" />
+                      NTAG215 · AT-001
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-bronze px-2 py-0.5 font-mono text-[9px] font-extrabold text-obsidian">
+                      <Radio className="h-2.5 w-2.5" />
+                      TAP
+                    </span>
+                  </div>
+                </motion.button>
+              </div>
+
+              {/* Gliding Smartphone Indicator when Scanning */}
+              <AnimatePresence>
+                {state === 'scanning' && (
+                  <motion.div
+                    initial={{ x: 64, y: 24, opacity: 0, rotate: 8 }}
+                    animate={{ x: 0, y: 0, opacity: 1, rotate: 0 }}
+                    exit={{ x: 40, opacity: 0 }}
+                    transition={{ duration: 0.45, ease: EASE }}
+                    className="absolute bottom-3 right-4 z-20 inline-flex items-center gap-2 rounded-xl border border-bronze/50 bg-obsidian/95 px-3 py-2 text-[11px] font-semibold text-white shadow-xl"
+                  >
+                    <Smartphone className="h-4 w-4 text-bronze" />
+                    <span>Reading collar tag…</span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Bottom Live Verified Passport Output */}
+            <div className="p-5">
+              <AnimatePresence mode="wait">
+                {state === 'scanning' ? (
+                  <motion.div
+                    key="scanning"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.25 }}
+                    className="relative flex h-[116px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-black/50 text-center"
+                  >
+                    <div className="scan-beam pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-transparent via-bronze/35 to-transparent" />
+                    <Wifi className="h-5 w-5 rotate-90 text-bronze" />
+                    <p className="mt-2 font-mono text-xs text-ivory/80">
+                      Verifying SHA-256 tag token…
+                    </p>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key={state}
+                    initial={{ opacity: 0, y: 14, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.4, ease: EASE }}
+                    className="rounded-2xl bg-ivory p-4 text-obsidian"
+                  >
+                    <div
+                      className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold ${
+                        state === 'revoked'
+                          ? 'border-red-200 bg-red-50 text-red-800'
+                          : state === 'flagged'
+                            ? 'border-amber-200 bg-amber-50 text-amber-900'
+                            : 'border-sage bg-sage/35 text-sage-deep'
+                      }`}
+                    >
+                      {state === 'revoked' ? (
+                        <XCircle className="h-4 w-4 shrink-0" />
+                      ) : state === 'flagged' ? (
+                        <ShieldAlert className="h-4 w-4 shrink-0" />
+                      ) : (
+                        <CheckCircle2 className="h-4 w-4 shrink-0" />
+                      )}
+                      <span>
+                        {state === 'revoked'
+                          ? 'Tag deactivated by brand'
+                          : state === 'flagged'
+                            ? 'Unusual scan activity flagged'
+                            : 'Registered in product database'}
+                      </span>
+                    </div>
+
+                    <div className="mt-3 flex items-center justify-between gap-2">
+                      <div>
+                        <p className="font-editorial text-base font-extrabold text-obsidian">
+                          Heavyweight Tee
+                        </p>
+                        <p className="font-mono text-[10px] text-slate-ink">
+                          REF AT-001 · EDITION 01/50 · DEMO
+                        </p>
+                      </div>
+                      <Link
+                        href="/demo"
+                        className="inline-flex items-center gap-1 rounded-lg bg-obsidian px-3 py-1.5 text-[11px] font-semibold text-ivory hover:bg-obsidian-soft"
+                      >
+                        Preview
+                        <ExternalLink className="h-3 w-3 text-bronze" />
+                      </Link>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              {/* State Switcher */}
               <div className="mt-3.5 flex items-center justify-between text-[11px]">
                 <div className="flex items-center gap-1.5">
                   {(
@@ -261,13 +313,17 @@ export default function NfcHangtagHero() {
                     </button>
                   ))}
                 </div>
-                <span className="font-mono text-[10px] text-ivory/40">
-                  SAMPLE
-                </span>
+                <button
+                  type="button"
+                  onClick={triggerTap}
+                  className="font-mono text-[10px] font-semibold text-bronze hover:underline"
+                >
+                  Replay tap
+                </button>
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
