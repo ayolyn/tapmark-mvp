@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   Smartphone,
   Tag,
+  Users,
   X,
 } from 'lucide-react';
 import { BRAND } from '@/lib/brand';
@@ -30,6 +31,7 @@ const mainNav = [
 
 const workspaceNav = [
   { href: '/dashboard/brand', label: 'Brand Profile', icon: Palette },
+  { href: '/dashboard/team', label: 'Team & Admin', icon: Users },
   { href: '/demo', label: 'Tap Preview', icon: Smartphone },
 ];
 
@@ -151,10 +153,15 @@ export default function DashboardShell({
             <Link
               href="/admin"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 flex items-center gap-3 rounded-xl border border-bronze/35 bg-bronze/15 px-3.5 py-3 text-sm font-semibold text-bronze transition hover:bg-bronze/25 lg:py-2.5"
+              className="mt-2 flex items-center justify-between rounded-xl border border-bronze/40 bg-bronze/15 px-3.5 py-3 text-sm font-semibold text-bronze transition hover:bg-bronze/25 lg:py-2.5"
             >
-              <ShieldCheck className="h-4 w-4" />
-              Platform Admin
+              <span className="flex items-center gap-3">
+                <ShieldCheck className="h-4 w-4" />
+                Super Admin
+              </span>
+              <span className="rounded bg-bronze/20 px-1.5 py-0.5 font-mono text-[9px] uppercase">
+                Owner
+              </span>
             </Link>
           )}
         </nav>
