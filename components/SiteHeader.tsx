@@ -7,10 +7,8 @@ import { BRAND } from '@/lib/brand';
 
 const navLinks = [
   { href: '/#story', label: '01/50 Story' },
-  { href: '/#platform', label: 'Platform' },
-  { href: '/#security', label: 'Honest Tech' },
   { href: '/#pricing', label: 'Pricing' },
-  { href: '/resources', label: 'Resources' },
+  { href: '/resources', label: 'Guides' },
 ];
 
 export default function SiteHeader({ dark = false }: { dark?: boolean }) {
