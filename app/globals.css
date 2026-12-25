@@ -25,11 +25,11 @@
     scroll-behavior: smooth;
     background-color: #0E1110;
     color: #101413;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {

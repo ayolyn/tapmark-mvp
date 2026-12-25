@@ -81,7 +81,7 @@ export default function ScrollCinemaStage() {
   return (
     <section
       ref={containerRef}
-      className="relative h-[380vh] bg-[#070908] text-ivory"
+      className="relative h-[300vh] bg-[#070908] text-ivory"
       aria-label="Scroll-driven NFC collar tag to smartphone verification sequence"
     >
       {/* Sticky Full-Viewport Cinema Stage */}
@@ -123,27 +123,32 @@ export default function ScrollCinemaStage() {
             }}
             className="relative z-10 flex flex-col items-center"
           >
-            {/* Collar String */}
-            <div className="h-12 w-[1.5px] bg-gradient-to-b from-transparent via-bronze/60 to-bronze" />
+            {/* Woven Collar Cord Loop */}
+            <div className="h-10 w-[2px] rounded-full bg-gradient-to-b from-transparent via-bronze/75 to-bronze" />
 
-            <div className="relative w-56 overflow-hidden rounded-3xl border border-bronze/45 bg-gradient-to-br from-[#1E2522] via-[#101413] to-[#070908] p-6 shadow-[0_40px_100px_rgba(0,0,0,0.85)] sm:w-64 sm:p-7">
+            <div className="relative w-56 overflow-hidden rounded-[1.4rem] border border-bronze/50 bg-gradient-to-br from-[#202623] via-[#101413] to-[#080A09] p-6 shadow-[0_40px_100px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.12)] sm:w-64 sm:p-7">
               {/* Scroll-driven metallic light sweep */}
               <motion.div
                 style={{ x: tagSheenX }}
                 className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-bronze/25 to-transparent"
               />
 
-              {/* Brass Grommet */}
-              <div className="mx-auto mb-5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-bronze/75 bg-[#070908]" />
+              {/* Brass Grommet Eyelet */}
+              <div className="mx-auto mb-5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-bronze/85 bg-[#070908] shadow-inner" />
 
-              <p className="font-mono text-[9px] font-bold uppercase tracking-[0.26em] text-bronze">
-                COLLAR NFC TAG
-              </p>
-              <p className="font-editorial mt-1.5 text-2xl font-extrabold tracking-tight text-white">
+              <div className="flex items-center justify-between">
+                <p className="font-mono text-[9px] font-bold uppercase tracking-[0.26em] text-bronze">
+                  TAPMARK · SMART TAG
+                </p>
+                <span className="font-mono text-[9px] text-ivory/45">
+                  01/50
+                </span>
+              </div>
+              <p className="font-editorial mt-2 text-2xl font-extrabold tracking-tight text-white">
                 ATELIER 01
               </p>
-              <p className="mt-1 font-mono text-[10px] text-ivory/50">
-                EDITION 01 / 50
+              <p className="mt-1 font-mono text-[10px] text-ivory/55">
+                TAP PHONE TO VERIFY
               </p>
 
               {/* Embedded NFC Chip Mark */}
@@ -282,39 +287,39 @@ export default function ScrollCinemaStage() {
         <div className="relative z-40 mx-auto w-full max-w-6xl px-5 pb-7 sm:px-8 sm:pb-9">
           <div className="relative flex min-h-[108px] flex-col justify-end sm:flex-row sm:items-end sm:justify-between">
             {/* Crossfading Scene Headlines */}
-            <div className="relative h-24 w-full max-w-xl">
+            <div className="relative min-h-[108px] w-full max-w-xl sm:min-h-[124px]">
               <motion.div
                 style={{ opacity: cap1Opacity, y: cap1Y }}
-                className="absolute inset-x-0 bottom-0"
+                className="absolute inset-x-0 bottom-0 pb-1"
               >
                 <p className="font-mono text-[10px] font-bold uppercase tracking-[0.26em] text-bronze">
                   01 · COLLAR TAG
                 </p>
-                <h1 className="font-editorial mt-1.5 text-3xl font-extrabold leading-[1.04] tracking-tight text-white sm:text-5xl">
+                <h1 className="font-editorial mt-1.5 text-2xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-[2.85rem]">
                   One tap at the collar.
                 </h1>
               </motion.div>
 
               <motion.div
                 style={{ opacity: cap2Opacity, y: cap2Y }}
-                className="pointer-events-none absolute inset-x-0 bottom-0"
+                className="pointer-events-none absolute inset-x-0 bottom-0 pb-1"
               >
                 <p className="font-mono text-[10px] font-bold uppercase tracking-[0.26em] text-bronze">
                   02 · INSTANT NFC
                 </p>
-                <h2 className="font-editorial mt-1.5 text-3xl font-extrabold leading-[1.04] tracking-tight text-white sm:text-5xl">
+                <h2 className="font-editorial mt-1.5 text-2xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-[2.85rem]">
                   Phone meets tag. Zero app.
                 </h2>
               </motion.div>
 
               <motion.div
                 style={{ opacity: cap3Opacity, y: cap3Y }}
-                className="pointer-events-none absolute inset-x-0 bottom-0"
+                className="pointer-events-none absolute inset-x-0 bottom-0 pb-1"
               >
                 <p className="font-mono text-[10px] font-bold uppercase tracking-[0.26em] text-sage">
                   03 · DIGITAL IDENTITY
                 </p>
-                <h2 className="font-editorial mt-1.5 text-3xl font-extrabold leading-[1.04] tracking-tight text-white sm:text-5xl">
+                <h2 className="font-editorial mt-1.5 text-2xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-[2.85rem]">
                   Verified page &amp; brand links.
                 </h2>
               </motion.div>
