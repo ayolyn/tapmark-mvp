@@ -8,6 +8,8 @@ import {
   Mail,
   Radio,
   ShieldAlert,
+  Sparkles,
+  Wifi,
   XCircle,
 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
@@ -16,11 +18,13 @@ import ReportIssueForm from './ReportIssueForm';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Product Verification',
+  title: 'Product Identity Passport',
   robots: { index: false, follow: false },
 };
 
-function detectDeviceCategory(ua: string): 'ios' | 'android' | 'desktop' | 'other' {
+function detectDeviceCategory(
+  ua: string
+): 'ios' | 'android' | 'desktop' | 'other' {
   const lower = ua.toLowerCase();
   if (/iphone|ipad|ipod/.test(lower)) return 'ios';
   if (/android/.test(lower)) return 'android';
@@ -80,26 +84,26 @@ export default async function ProductVerificationPage({
   // Unknown / invalid tag screen (never falsely authenticate)
   if (!product) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-ivory px-4 py-10 text-obsidian">
-        <div className="w-full max-w-md rounded-3xl border border-hairline bg-white p-7 text-center shadow-xl shadow-obsidian/5">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-neutral-100 text-neutral-700">
+      <main className="film-grain flex min-h-screen flex-col items-center justify-center bg-obsidian px-4 py-10 text-ivory">
+        <div className="animate-fade-up w-full max-w-md rounded-3xl border border-white/15 bg-obsidian-soft p-7 text-center shadow-2xl">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-ivory/80">
             <HelpCircle className="h-6 w-6" />
           </div>
-          <p className="mt-4 text-xs font-bold uppercase tracking-[0.16em] text-slate-ink">
+          <p className="mt-4 font-mono text-xs font-bold uppercase tracking-[0.18em] text-bronze">
             Unknown Tag
           </p>
-          <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-obsidian">
+          <h1 className="font-editorial mt-2 text-2xl font-extrabold tracking-tight text-white">
             Not found in product registry
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-slate-ink">
+          <p className="mt-3 text-sm leading-relaxed text-ivory/70">
             We couldn&apos;t find this tag in our product database. The link may be
             invalid, unpublished, or not issued through {BRAND.name}.
           </p>
           <Link
             href="/"
-            className="mt-6 inline-flex items-center justify-center rounded-xl bg-obsidian px-5 py-2.5 text-xs font-semibold text-ivory transition hover:bg-obsidian-soft"
+            className="mt-6 inline-flex items-center justify-center rounded-xl bg-bronze px-5 py-2.5 text-xs font-extrabold text-obsidian transition hover:bg-bronze/90"
           >
-            Learn about {BRAND.name}
+            Explore {BRAND.name}
           </Link>
         </div>
       </main>
@@ -110,92 +114,122 @@ export default async function ProductVerificationPage({
     product.status === 'revoked'
       ? {
           badge: 'Tag Deactivated',
-          headline: 'This product tag has been deactivated.',
+          sticker: 'REVOKED',
+          headline: 'This product tag has been deactivated by the brand.',
           tone: 'border-red-200 bg-red-50 text-red-800',
+          stickerTone: 'bg-red-600 text-white',
           icon: XCircle,
         }
       : product.status === 'suspicious'
         ? {
             badge: 'Unusual Scan Activity',
+            sticker: 'FLAGGED',
             headline: 'This tag has unusual scan activity. Contact the brand.',
             tone: 'border-amber-200 bg-amber-50 text-amber-900',
+            stickerTone: 'bg-amber-500 text-obsidian',
             icon: ShieldAlert,
           }
         : {
             badge: 'Registered in Product Database',
+            sticker: 'THIS ONE GET STORY',
             headline: 'This tag is registered to this product in our database.',
             tone: 'border-sage bg-sage/30 text-sage-deep',
+            stickerTone: 'bg-bronze text-obsidian',
             icon: CheckCircle2,
           };
 
   const StatusIcon = statusMeta.icon;
-  const initials = product.brand_name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase() || '')
-    .join('') || 'TM';
+  const initials =
+    product.brand_name
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((w) => w[0]?.toUpperCase() || '')
+      .join('') || 'TM';
 
   return (
-    <main className="min-h-screen bg-ivory px-4 py-8 text-obsidian">
-      <div className="mx-auto max-w-lg">
-        <div className="overflow-hidden rounded-3xl border border-hairline bg-white shadow-xl shadow-obsidian/5">
-          {/* Brand Header */}
-          <div className="flex items-center justify-between border-b border-hairline px-6 py-5">
+    <main className="film-grain relative min-h-screen overflow-hidden bg-obsidian px-4 py-7 text-ivory sm:py-10">
+      {/* Subtle Lagos night glow */}
+      <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-80 -translate-x-1/2 rounded-full bg-bronze/20 blur-3xl" />
+
+      <div className="animate-fade-up relative mx-auto max-w-lg">
+        {/* Top NFC Tap Confirmation Bar */}
+        <div className="mb-4 flex items-center justify-between px-1">
+          <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold text-ivory/75">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="tap-pulse absolute inline-flex h-full w-full rounded-full bg-bronze" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-bronze" />
+            </span>
+            NFC TAP DETECTED · {product.chip_type}
+          </div>
+          <span
+            className={`sticker -rotate-2 rounded-md px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider ${statusMeta.stickerTone}`}
+          >
+            {statusMeta.sticker}
+          </span>
+        </div>
+
+        {/* Main Garment Passport Card */}
+        <div className="overflow-hidden rounded-[2rem] border border-white/15 bg-ivory text-obsidian shadow-2xl shadow-black/50">
+          {/* Dark Brand Header Band */}
+          <div className="flex items-center justify-between bg-obsidian-soft px-6 py-5 text-ivory">
             <div className="flex items-center gap-3">
               {product.brand_logo_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={product.brand_logo_url}
                   alt={product.brand_name}
-                  className="h-10 w-10 rounded-xl object-cover"
+                  className="h-11 w-11 rounded-xl border border-white/15 object-cover"
                 />
               ) : (
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-obsidian font-display text-sm font-extrabold text-bronze">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-bronze/40 bg-obsidian font-editorial text-sm font-extrabold text-bronze">
                   {initials}
                 </div>
               )}
               <div>
-                <p className="font-display text-sm font-extrabold tracking-tight text-obsidian">
+                <p className="font-editorial text-sm font-extrabold uppercase tracking-tight text-white">
                   {product.brand_name}
                 </p>
-                <p className="text-[11px] text-slate-ink">
-                  Digital Product Identity
+                <p className="text-[11px] text-ivory/60">
+                  Digital Garment Passport
                 </p>
               </div>
             </div>
-            <span className="rounded-full bg-ivory px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-ink">
-              {product.chip_type}
-            </span>
+            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-bronze/40 bg-bronze/15 text-bronze">
+              <Wifi className="h-4 w-4 rotate-90" />
+            </div>
           </div>
 
-          <div className="p-6">
+          <div className="p-5 sm:p-6">
             {/* Verification Status Banner */}
             <div className={`rounded-2xl border p-4 ${statusMeta.tone}`}>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
                 <StatusIcon className="h-4 w-4 shrink-0" />
                 {statusMeta.badge}
               </div>
-              <p className="mt-1.5 text-sm font-semibold">{statusMeta.headline}</p>
+              <p className="mt-1.5 text-sm font-semibold">
+                {statusMeta.headline}
+              </p>
             </div>
 
             {/* Product Hero */}
             {product.product_image_url ? (
-              <div className="mt-5 overflow-hidden rounded-2xl border border-hairline bg-ivory">
+              <div className="mt-5 overflow-hidden rounded-2xl border border-hairline bg-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={product.product_image_url}
                   alt={product.product_name}
-                  className="h-56 w-full object-cover"
+                  className="h-60 w-full object-cover"
                 />
               </div>
             ) : (
               <div className="mt-5 flex h-44 flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-obsidian via-obsidian-soft to-obsidian-muted p-6 text-center text-ivory">
-                <span className="rounded-full border border-bronze/40 bg-bronze/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-bronze">
+                <span className="inline-flex items-center gap-1 rounded-full border border-bronze/40 bg-bronze/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-bronze">
+                  <Sparkles className="h-3 w-3" />
                   {product.collection_name
                     ? `${product.collection_name} · ${product.product_category}`
                     : product.product_category}
                 </span>
-                <h1 className="mt-3 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+                <h1 className="font-editorial mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
                   {product.product_name}
                 </h1>
               </div>
@@ -203,17 +237,17 @@ export default async function ProductVerificationPage({
 
             {product.product_image_url && (
               <div className="mt-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-bronze-dark">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-bronze-dark">
                   {product.collection_name || product.product_category}
                 </p>
-                <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-obsidian">
+                <h1 className="font-editorial mt-1 text-2xl font-extrabold tracking-tight text-obsidian">
                   {product.product_name}
                 </h1>
               </div>
             )}
 
             {/* Metadata Grid */}
-            <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-ivory p-4 text-xs">
+            <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-hairline bg-white p-4 text-xs">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-ink">
                   Product Reference
@@ -244,7 +278,7 @@ export default async function ProductVerificationPage({
               </div>
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-ink">
-                  Recorded Scans
+                  Recorded Taps
                 </p>
                 <p className="mt-1 font-mono font-semibold text-obsidian">
                   {product.scan_count}
@@ -252,49 +286,46 @@ export default async function ProductVerificationPage({
               </div>
             </div>
 
-            {/* Product Details, Material, Care, Brand Story */}
+            {/* Designer's Note, Story, Material & Care */}
             {(product.product_description ||
               product.material_info ||
               product.care_instructions ||
               product.brand_story) && (
-              <div className="mt-5 space-y-4 border-t border-hairline pt-5 text-sm">
-                {product.product_description && (
-                  <div>
-                    <h2 className="text-xs font-bold uppercase tracking-wider text-slate-ink">
-                      About this piece
+              <div className="mt-5 space-y-3 text-sm">
+                {(product.product_description || product.brand_story) && (
+                  <div className="rounded-2xl border border-hairline bg-white p-4">
+                    <h2 className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-bronze-dark">
+                      <Sparkles className="h-3.5 w-3.5" />
+                      Designer&apos;s Note &amp; Story
                     </h2>
-                    <p className="mt-1.5 leading-relaxed text-obsidian/85">
-                      {product.product_description}
-                    </p>
+                    {product.product_description && (
+                      <p className="mt-2 text-sm leading-relaxed text-obsidian/90">
+                        {product.product_description}
+                      </p>
+                    )}
+                    {product.brand_story && (
+                      <p className="mt-2 text-xs leading-relaxed text-slate-ink">
+                        {product.brand_story}
+                      </p>
+                    )}
                   </div>
                 )}
 
                 {(product.material_info || product.care_instructions) && (
-                  <div>
-                    <h2 className="text-xs font-bold uppercase tracking-wider text-slate-ink">
-                      Material &amp; Care
+                  <div className="rounded-2xl border border-hairline bg-white p-4">
+                    <h2 className="font-mono text-[11px] font-bold uppercase tracking-wider text-sage-deep">
+                      Material &amp; Care Tips
                     </h2>
                     {product.material_info && (
-                      <p className="mt-1.5 font-medium text-obsidian">
+                      <p className="mt-2 text-sm font-semibold text-obsidian">
                         {product.material_info}
                       </p>
                     )}
                     {product.care_instructions && (
-                      <p className="mt-1 leading-relaxed text-obsidian/80">
+                      <p className="mt-1 text-xs leading-relaxed text-obsidian/80">
                         {product.care_instructions}
                       </p>
                     )}
-                  </div>
-                )}
-
-                {product.brand_story && (
-                  <div>
-                    <h2 className="text-xs font-bold uppercase tracking-wider text-slate-ink">
-                      Brand Story
-                    </h2>
-                    <p className="mt-1.5 leading-relaxed text-obsidian/85">
-                      {product.brand_story}
-                    </p>
                   </div>
                 )}
               </div>
@@ -310,7 +341,7 @@ export default async function ProductVerificationPage({
               product.brand_twitter_url ||
               product.brand_support_email) && (
               <div className="mt-5 space-y-2.5 border-t border-hairline pt-5">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-ink">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-ink">
                   Connect with {product.brand_name}
                 </p>
 
@@ -344,7 +375,7 @@ export default async function ProductVerificationPage({
                       href={product.brand_website_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center justify-between rounded-xl border border-hairline bg-ivory/70 px-3.5 py-2.5 text-xs font-semibold text-obsidian hover:bg-ivory"
+                      className="flex items-center justify-between rounded-xl border border-hairline bg-white px-3.5 py-2.5 text-xs font-semibold text-obsidian hover:bg-ivory"
                     >
                       <span>Website</span>
                       <ExternalLink className="h-3.5 w-3.5 text-bronze-dark" />
@@ -355,7 +386,7 @@ export default async function ProductVerificationPage({
                       href={product.brand_instagram_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center justify-between rounded-xl border border-hairline bg-ivory/70 px-3.5 py-2.5 text-xs font-semibold text-obsidian hover:bg-ivory"
+                      className="flex items-center justify-between rounded-xl border border-hairline bg-white px-3.5 py-2.5 text-xs font-semibold text-obsidian hover:bg-ivory"
                     >
                       <span>Instagram</span>
                       <ExternalLink className="h-3.5 w-3.5 text-bronze-dark" />
@@ -366,7 +397,7 @@ export default async function ProductVerificationPage({
                       href={product.brand_tiktok_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center justify-between rounded-xl border border-hairline bg-ivory/70 px-3.5 py-2.5 text-xs font-semibold text-obsidian hover:bg-ivory"
+                      className="flex items-center justify-between rounded-xl border border-hairline bg-white px-3.5 py-2.5 text-xs font-semibold text-obsidian hover:bg-ivory"
                     >
                       <span>TikTok</span>
                       <ExternalLink className="h-3.5 w-3.5 text-bronze-dark" />
@@ -377,7 +408,7 @@ export default async function ProductVerificationPage({
                       href={product.brand_whatsapp_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center justify-between rounded-xl border border-hairline bg-ivory/70 px-3.5 py-2.5 text-xs font-semibold text-obsidian hover:bg-ivory"
+                      className="flex items-center justify-between rounded-xl border border-hairline bg-white px-3.5 py-2.5 text-xs font-semibold text-obsidian hover:bg-ivory"
                     >
                       <span>WhatsApp</span>
                       <ExternalLink className="h-3.5 w-3.5 text-bronze-dark" />
@@ -388,7 +419,7 @@ export default async function ProductVerificationPage({
                       href={product.brand_twitter_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center justify-between rounded-xl border border-hairline bg-ivory/70 px-3.5 py-2.5 text-xs font-semibold text-obsidian hover:bg-ivory"
+                      className="flex items-center justify-between rounded-xl border border-hairline bg-white px-3.5 py-2.5 text-xs font-semibold text-obsidian hover:bg-ivory"
                     >
                       <span>X / Twitter</span>
                       <ExternalLink className="h-3.5 w-3.5 text-bronze-dark" />
@@ -397,7 +428,7 @@ export default async function ProductVerificationPage({
                   {product.brand_support_email && (
                     <a
                       href={`mailto:${product.brand_support_email}`}
-                      className="flex items-center justify-between rounded-xl border border-hairline bg-ivory/70 px-3.5 py-2.5 text-xs font-semibold text-obsidian hover:bg-ivory"
+                      className="flex items-center justify-between rounded-xl border border-hairline bg-white px-3.5 py-2.5 text-xs font-semibold text-obsidian hover:bg-ivory"
                     >
                       <span>Email Brand</span>
                       <Mail className="h-3.5 w-3.5 text-bronze-dark" />
@@ -407,14 +438,14 @@ export default async function ProductVerificationPage({
               </div>
             )}
 
-            {/* Honest NTAG215 Hardware Disclosure */}
-            <div className="mt-5 flex items-start gap-2.5 rounded-xl bg-ivory px-4 py-3 text-xs leading-relaxed text-slate-ink">
+            {/* Honest NTAG215 Hardware Disclosure (Clear Technical English) */}
+            <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-hairline bg-white px-4 py-3 text-xs leading-relaxed text-slate-ink">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-bronze-dark" />
               <p>
-                This tag is linked to a product record in the {BRAND.name} database.
-                Standard NFC URLs (such as NTAG215) can be copied, so database
-                registration alone is not cryptographic proof of physical
-                authenticity.
+                This tag is linked to a product record in the {BRAND.name}{' '}
+                database. Standard NFC URLs (such as NTAG215) can be copied and do
+                not prevent counterfeiting on their own; cryptographic
+                authentication requires secure chips like NTAG424 DNA.
               </p>
             </div>
 
@@ -425,10 +456,10 @@ export default async function ProductVerificationPage({
           </div>
         </div>
 
-        <p className="mt-6 flex items-center justify-center gap-1.5 text-center text-xs text-slate-ink">
-          <Radio className="h-3.5 w-3.5 text-bronze-dark" />
+        <p className="mt-6 flex items-center justify-center gap-1.5 text-center text-xs text-ivory/65">
+          <Radio className="h-3.5 w-3.5 text-bronze" />
           Digital product identity powered by{' '}
-          <Link href="/" className="font-semibold text-obsidian hover:underline">
+          <Link href="/" className="font-semibold text-white hover:underline">
             {BRAND.name}
           </Link>
         </p>

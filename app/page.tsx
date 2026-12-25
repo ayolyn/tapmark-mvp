@@ -1,17 +1,16 @@
 import Link from 'next/link';
 import {
   Activity,
+  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   BookOpen,
   Check,
   CheckCircle2,
-  Layers,
   Lock,
   Package,
   Radio,
   ShieldCheck,
-  Smartphone,
   Sparkles,
   Tag,
 } from 'lucide-react';
@@ -19,23 +18,24 @@ import { BRAND } from '@/lib/brand';
 import HomeHeroShowcase from '@/components/HomeHeroShowcase';
 import SiteHeader from '@/components/SiteHeader';
 import Reveal from '@/components/Reveal';
+import ScrollStoryFiveScenes from '@/components/ScrollStoryFiveScenes';
 
 const faqs = [
   {
-    q: 'What is NFC product authentication?',
-    a: 'NFC product authentication uses near-field communication tags embedded in physical products to connect customers to a live digital verification page. Tapping a compatible iPhone or Android smartphone opens the product record directly in the browser—no app download required.',
+    q: 'What is NFC product identity for streetwear brands?',
+    a: 'An NFC tag stitched into a woven neck label or hangtag connects a physical garment to a live web page. A buyer taps their phone against the tag—no app download required—to view the edition number, designer note, care tips, brand links, and database registry status.',
   },
   {
-    q: 'What does an NTAG215 tag verify vs. a secure chip?',
-    a: 'Standard NTAG215 tags store a unique, high-entropy product URL and confirm that the tag is registered in our database. Because standard URLs can be copied, TAPMARK clearly labels NTAG215 checks as "Registered in database" rather than cryptographic proof. Cryptographic anti-clone checks require secure hardware such as NTAG424 DNA.',
+    q: 'Do standard NTAG215 tags stop counterfeits?',
+    a: 'No. Standard NTAG215 chips store a static URL, which can be copied onto another blank chip. TapMark honestly labels NTAG215 scans as "Registered in product database" rather than cryptographic proof. True anti-clone authentication requires cryptographic hardware such as NTAG424 DNA.',
   },
   {
-    q: 'Do customers need to install a mobile app?',
-    a: 'No. Modern iPhones (iPhone XS and newer) and almost all Android phones read NFC tags natively and open the TAPMARK product verification page directly in Safari or Chrome.',
+    q: 'Do customers need to install an app?',
+    a: 'No. Modern iPhones (iPhone XS and newer) and almost all Android phones read NFC tags natively and open the TapMark verification page directly in Safari or Chrome.',
   },
   {
-    q: 'Can we start before our physical NFC tags arrive?',
-    a: 'Yes. You can create your brand workspace, register products like AYO-001, generate unique verification URLs, and test the entire mobile experience right away. Once your NTAG215 cards or woven labels arrive, simply write those URLs onto them with NFC Tools.',
+    q: 'Can we set up our drop before our physical NFC labels arrive?',
+    a: 'Yes. Create your workspace, register your numbered pieces, add your Linktree and brand story, and generate your unique verification URLs today. When your NTAG215 cards or woven labels arrive, simply write the URLs with NFC Tools.',
   },
 ];
 
@@ -44,10 +44,10 @@ const pricingPlans = [
     name: 'Pilot',
     price: '₦0',
     period: '/ month',
-    tagline: 'Test your first drop and physical NFC cards.',
+    tagline: 'Test your first capsule and physical NTAG215 tags.',
     features: [
       'Up to 25 registered products & NFC tags',
-      'Branded mobile verification pages',
+      'Mobile-first tap pages with Linktree & social buttons',
       'Live scan logs & device categories',
       'Customer issue reporting inbox',
     ],
@@ -58,12 +58,12 @@ const pricingPlans = [
     name: 'Growth Brand',
     price: '₦15,000',
     period: '/ month',
-    tagline: 'Built for emerging streetwear & luxury labels.',
+    tagline: 'Built for Nigerian streetwear & Alté labels scaling drops.',
     features: [
       'Up to 500 active NFC tags',
-      'Unlimited collections & product profiles',
+      'Unlimited collections & product passports',
       'Tag revocation, flagging & audit trail',
-      'Custom brand story, logo & social links',
+      'Custom brand story, logo & Linktree hub',
     ],
     cta: 'Get early access',
     featured: true,
@@ -72,7 +72,7 @@ const pricingPlans = [
     name: 'Atelier Scale',
     price: '₦45,000',
     period: '/ month',
-    tagline: 'For high-volume drops and cryptographic hardware.',
+    tagline: 'For high-volume capsules and cryptographic hardware.',
     features: [
       'Unlimited products & tag batches',
       'Team roles & multi-staff permissions',
@@ -108,6 +108,15 @@ const featuredResources = [
   },
 ];
 
+const tickerItems = [
+  '01 / 50 NUMBERED DROPS',
+  'TAP AM · NO APP NEEDED',
+  'THIS ONE GET STORY',
+  'NO BE AUDIO DRIP',
+  'LAGOS NIGHTS · GLOBAL STANDARD',
+  'NTAG215 REGISTRY + NTAG424 READY',
+];
+
 export default function HomePage() {
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -141,356 +150,267 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Sticky Editorial Header with Mobile Drawer */}
-      <SiteHeader />
+      {/* Lagos Night Sticky Header */}
+      <SiteHeader dark />
 
-      {/* Hero Section */}
-      <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 pb-16 pt-10 sm:px-6 sm:pb-20 md:pt-18 lg:grid-cols-12 lg:gap-14">
-        <div className="lg:col-span-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-sage-deep shadow-xs">
-            <span className="h-2 w-2 rounded-full bg-bronze" />
-            Physical Products · Digital Identity
-          </div>
+      {/* Lagos Night Editorial Hero */}
+      <section className="film-grain relative overflow-hidden bg-obsidian text-ivory">
+        {/* Subtle atmospheric Lagos streetlights glow */}
+        <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-bronze/15 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-ember/15 blur-3xl" />
 
-          <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.03] tracking-tight text-obsidian sm:text-5xl lg:text-[3.5rem]">
-            Turn every garment into a{' '}
-            <span className="text-bronze-dark">verifiable</span> brand experience.
-          </h1>
-
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-ink sm:text-lg">
-            Attach a discreet NFC tag to any physical piece. One smartphone tap
-            opens a fast, branded digital identity page—showing registry status,
-            care instructions, brand story, and real-time scan telemetry.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <Link
-              href="/login"
-              className="inline-flex items-center gap-2 rounded-xl bg-obsidian px-6 py-3.5 text-sm font-semibold text-ivory shadow-md shadow-obsidian/10 transition hover:bg-obsidian-soft"
-            >
-              Create free brand workspace
-              <ArrowRight className="h-4 w-4 text-bronze" />
-            </Link>
-            <Link
-              href="/demo"
-              className="inline-flex items-center gap-2 rounded-xl border border-hairline bg-white px-6 py-3.5 text-sm font-semibold text-obsidian transition hover:border-obsidian/30"
-            >
-              <Smartphone className="h-4 w-4 text-bronze-dark" />
-              Open full tap demo
-            </Link>
-          </div>
-
-          <div className="mt-10 grid grid-cols-3 gap-4 border-t border-hairline pt-6">
-            <div>
-              <p className="font-display text-xl font-bold text-obsidian">&lt;1s</p>
-              <p className="text-xs text-slate-ink">Browser tap load</p>
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 pb-18 pt-10 sm:px-6 sm:pb-24 md:pt-16 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-6">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="sticker -rotate-2 inline-flex items-center gap-1.5 rounded-full border border-bronze/45 bg-bronze/15 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-bronze">
+                <span className="h-2 w-2 rounded-full bg-bronze" />
+                Lagos Streetwear &amp; Alté
+              </span>
+              <span className="sticker rotate-1 rounded-full bg-white/10 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-ivory/80">
+                No be audio drip
+              </span>
             </div>
-            <div>
-              <p className="font-display text-xl font-bold text-obsidian">256-bit</p>
-              <p className="text-xs text-slate-ink">Hashed URL tokens</p>
-            </div>
-            <div>
-              <p className="font-display text-xl font-bold text-obsidian">0 apps</p>
-              <p className="text-xs text-slate-ink">Native iOS &amp; Android</p>
-            </div>
-          </div>
-        </div>
 
-        {/* Interactive Tap Simulator */}
-        <div className="lg:col-span-6">
-          <HomeHeroShowcase />
-        </div>
-      </section>
+            <h1 className="font-editorial mt-6 text-4xl font-extrabold leading-[1.01] tracking-tight text-white sm:text-5xl lg:text-[3.65rem]">
+              Tap am.{' '}
+              <span className="text-bronze">This one get story.</span>
+            </h1>
 
-      {/* How It Works */}
-      <section
-        id="how-it-works"
-        className="border-t border-hairline bg-white py-20"
-      >
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-bronze-dark">
-                How it works
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-obsidian sm:text-4xl">
-                Physical tag → smartphone tap → live digital record.
-              </h2>
-            </div>
-            <p className="max-w-sm text-sm text-slate-ink">
-              Zero technical setup required. Launch your first tagged release in
-              under ten minutes.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-ivory/75 sm:text-lg">
+              Turn every numbered tee, hoodie, or capsule piece into a living
+              digital passport. Buyers tap their phone against your woven NFC tag
+              to see edition numbers, designer notes, care tips, and your official
+              brand links.
             </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-2 rounded-xl bg-bronze px-6 py-3.5 text-sm font-extrabold text-obsidian shadow-lg shadow-bronze/20 transition hover:bg-bronze/90"
+              >
+                Start free brand workspace
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a
+                href="#story"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
+              >
+                Scroll the 01/50 story
+                <ArrowDown className="h-4 w-4 text-bronze" />
+              </a>
+            </div>
+
+            <div className="mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
+              <div>
+                <p className="font-editorial text-xl font-extrabold text-white">
+                  0 apps
+                </p>
+                <p className="text-xs text-ivory/60">Native iOS &amp; Android</p>
+              </div>
+              <div>
+                <p className="font-editorial text-xl font-extrabold text-white">
+                  256-bit
+                </p>
+                <p className="text-xs text-ivory/60">Hashed URL tokens</p>
+              </div>
+              <div>
+                <p className="font-editorial text-xl font-extrabold text-bronze">
+                  Fast
+                </p>
+                <p className="text-xs text-ivory/60">Built for mobile data</p>
+              </div>
+            </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {[
-              {
-                step: '01',
-                icon: Layers,
-                title: 'Register your garment',
-                desc: 'Add product details, collection, reference code (such as AYO-001), fabric composition, and care instructions in your brand dashboard.',
-              },
-              {
-                step: '02',
-                icon: Tag,
-                title: 'Encode a unique NFC tag',
-                desc: 'Generate a 256-bit random URL token—stored securely as a SHA-256 hash—and write it to an NTAG215 card or woven label with NFC Tools.',
-              },
-              {
-                step: '03',
-                icon: Smartphone,
-                title: 'Customers tap to verify',
-                desc: 'Any modern phone opens your branded product page instantly, displaying registry status while logging scan analytics to your workspace.',
-              },
-            ].map((item, idx) => (
-              <Reveal key={item.step} delay={idx * 100}>
-                <div className="group h-full rounded-2xl border border-hairline bg-ivory/60 p-7 transition duration-300 hover:-translate-y-1 hover:border-bronze/60 hover:bg-white hover:shadow-lg hover:shadow-obsidian/5">
-                  <div className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-obsidian text-bronze transition group-hover:scale-105">
-                      <item.icon className="h-5 w-5" />
-                    </span>
-                    <span className="font-mono text-xs font-bold text-slate-ink">
-                      STEP {item.step}
-                    </span>
-                  </div>
-                  <h3 className="mt-6 font-display text-lg font-bold text-obsidian">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-ink">
-                    {item.desc}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
+          {/* Interactive 3D NFC Card & Tap Receiver */}
+          <div className="lg:col-span-6">
+            <HomeHeroShowcase />
           </div>
         </div>
       </section>
 
-      {/* Platform Dashboard Preview Section */}
-      <section id="platform" className="border-t border-hairline py-20">
-        <div className="mx-auto max-w-6xl px-6">
+      {/* Kinetic Sticker Ticker Strip */}
+      <div className="overflow-hidden border-y border-bronze/30 bg-bronze py-2.5 text-obsidian">
+        <div className="marquee-drift flex w-max items-center gap-8 font-mono text-[11px] font-extrabold uppercase tracking-[0.18em]">
+          {[...tickerItems, ...tickerItems].map((item, i) => (
+            <span key={i} className="inline-flex items-center gap-8">
+              <span>{item}</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-obsidian/50" />
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* 5-Scene Scroll Story (01/50 Tee: Made → Dropped → Worn → Tapped → Remembered) */}
+      <ScrollStoryFiveScenes />
+
+      {/* Brand Workspace Preview (Honest Demo Metrics Label) */}
+      <section id="platform" className="border-t border-hairline bg-ivory py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-sage-deep">
-              The Brand Workspace
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-obsidian sm:text-4xl">
-              A command centre built for speed, clarity, and brand control.
+            <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-sage-deep">
+              Brand Workspace · Demo Metrics Shown
+            </span>
+            <h2 className="font-editorial mt-4 text-3xl font-extrabold tracking-tight text-obsidian sm:text-4xl">
+              One dashboard for every drop, tag, and tap.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-ink sm:text-base">
-              Manage collections, issue or revoke NFC tags, monitor scan spikes,
-              and respond to customer issue reports—all isolated by tenant Row
-              Level Security.
+              Register collections, upload garment photos, add your Linktree &amp;
+              social links, generate NTAG215 URLs, and monitor scan activity—all
+              isolated by PostgreSQL Row Level Security.
             </p>
           </div>
 
-          {/* Crisp UI Mockup of the Prodexa-style TAPMARK Dashboard */}
           <Reveal>
-          <div className="mt-12 overflow-hidden rounded-3xl border border-hairline bg-white shadow-2xl shadow-obsidian/10">
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Mock Dark Sidebar */}
-              <div className="hidden bg-obsidian p-6 text-ivory lg:col-span-3 lg:flex lg:flex-col lg:justify-between">
-                <div>
-                  <div className="flex items-center gap-2 font-display text-sm font-extrabold">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-bronze text-obsidian">
-                      <Radio className="h-3.5 w-3.5" />
-                    </span>
-                    {BRAND.name}
-                    <span className="text-bronze">.</span>
-                  </div>
-                  <div className="mt-7 space-y-1.5 text-xs">
-                    {[
-                      { label: 'Overview', active: true },
-                      { label: 'Products', active: false },
-                      { label: 'Collections', active: false },
-                      { label: 'NFC Tags', active: false },
-                      { label: 'Verification', active: false },
-                      { label: 'Brand Profile', active: false },
-                    ].map((nav) => (
-                      <div
-                        key={nav.label}
-                        className={`rounded-xl px-3 py-2 font-medium ${
-                          nav.active
-                            ? 'bg-bronze/20 text-white ring-1 ring-bronze/30'
-                            : 'text-ivory/55'
-                        }`}
-                      >
-                        {nav.label}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-bronze/25 bg-obsidian-soft p-3.5 text-[11px]">
-                  <p className="font-bold text-bronze">NTAG215 Ready</p>
-                  <p className="mt-1 text-ivory/65">
-                    Generate high-entropy URLs in one click.
-                  </p>
-                </div>
-              </div>
-
-              {/* Mock Light Main Canvas */}
-              <div className="bg-[#F8F7F3] p-6 sm:p-8 lg:col-span-9">
-                <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="mt-12 overflow-hidden rounded-3xl border border-hairline bg-white shadow-2xl shadow-obsidian/10">
+              <div className="grid grid-cols-1 lg:grid-cols-12">
+                {/* Mock Dark Sidebar */}
+                <div className="hidden bg-obsidian p-6 text-ivory lg:col-span-3 lg:flex lg:flex-col lg:justify-between">
                   <div>
-                    <p className="font-display text-lg font-bold text-obsidian">
-                      Good day, AYO Clothing
-                    </p>
-                    <p className="text-xs text-slate-ink">
-                      Live telemetry across your registered garments &amp; tags
+                    <div className="flex items-center gap-2 font-editorial text-sm font-extrabold">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-bronze text-obsidian">
+                        <Radio className="h-3.5 w-3.5" />
+                      </span>
+                      {BRAND.name}
+                      <span className="text-bronze">.</span>
+                    </div>
+                    <div className="mt-7 space-y-1.5 text-xs">
+                      {[
+                        { label: 'Overview', active: true },
+                        { label: 'Products', active: false },
+                        { label: 'Collections', active: false },
+                        { label: 'NFC Tags', active: false },
+                        { label: 'Verification', active: false },
+                        { label: 'Brand Profile & Links', active: false },
+                      ].map((nav) => (
+                        <div
+                          key={nav.label}
+                          className={`rounded-xl px-3 py-2 font-medium ${
+                            nav.active
+                              ? 'bg-bronze/20 text-white ring-1 ring-bronze/30'
+                              : 'text-ivory/55'
+                          }`}
+                        >
+                          {nav.label}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="rounded-xl border border-bronze/25 bg-obsidian-soft p-3.5 text-[11px]">
+                    <p className="font-bold text-bronze">NTAG215 Ready</p>
+                    <p className="mt-1 text-ivory/65">
+                      Generate high-entropy URLs in one click.
                     </p>
                   </div>
-                  <Link
-                    href="/login"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-obsidian px-4 py-2 text-xs font-semibold text-ivory"
-                  >
-                    Try workspace live
-                    <ArrowUpRight className="h-3.5 w-3.5 text-bronze" />
-                  </Link>
                 </div>
 
-                <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {[
-                    { label: 'Products', value: '18', note: 'Published', icon: Package },
-                    { label: 'Active Tags', value: '142', note: 'NTAG215', icon: Tag },
-                    { label: 'Total Scans', value: '1,284', note: '+24% 7d', icon: Activity },
-                    { label: 'Open Reports', value: '0', note: 'All clear', icon: CheckCircle2 },
-                  ].map((m) => (
-                    <div
-                      key={m.label}
-                      className="rounded-2xl border border-hairline bg-white p-4"
-                    >
-                      <div className="flex items-center justify-between">
-                        <m.icon className="h-4 w-4 text-bronze-dark" />
-                        <span className="rounded-full bg-sage/35 px-2 py-0.5 text-[10px] font-semibold text-sage-deep">
-                          {m.note}
+                {/* Mock Light Main Canvas */}
+                <div className="bg-[#F8F7F3] p-5 sm:p-8 lg:col-span-9">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="font-editorial text-lg font-bold text-obsidian">
+                        EKO FORM STUDIO{' '}
+                        <span className="ml-1 rounded-md bg-ivory-deep px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-ink">
+                          DEMO DATA
                         </span>
-                      </div>
-                      <p className="mt-3 text-[11px] text-slate-ink">{m.label}</p>
-                      <p className="font-display text-2xl font-bold text-obsidian">
-                        {m.value}
+                      </p>
+                      <p className="text-xs text-slate-ink">
+                        Sample telemetry showing how your live workspace tracks
+                        products and scans
                       </p>
                     </div>
-                  ))}
-                </div>
-
-                <div className="mt-4 rounded-2xl border border-hairline bg-white p-5">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-display font-bold text-obsidian">
-                      Recent Product Registry
-                    </span>
-                    <span className="font-mono text-[11px] text-slate-ink">
-                      Tenant-isolated PostgreSQL
-                    </span>
+                    <Link
+                      href="/dashboard"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-obsidian px-4 py-2 text-xs font-semibold text-ivory"
+                    >
+                      Open real workspace
+                      <ArrowUpRight className="h-3.5 w-3.5 text-bronze" />
+                    </Link>
                   </div>
-                  <div className="mt-3 divide-y divide-hairline/70 text-xs">
+
+                  <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {[
-                      { name: 'Essential Tee', ref: 'AYO-001', col: 'First Edition', status: 'Published' },
-                      { name: 'Heavyweight Hoodie', ref: 'AYO-002', col: 'First Edition', status: 'Published' },
-                      { name: 'Structured Tote', ref: 'AYO-003', col: 'Objects 01', status: 'Published' },
-                    ].map((row) => (
+                      { label: 'Products (Demo)', value: '12', note: 'Published', icon: Package },
+                      { label: 'Active Tags (Demo)', value: '50', note: 'NTAG215', icon: Tag },
+                      { label: 'Sample Scans', value: '318', note: 'Simulated', icon: Activity },
+                      { label: 'Open Reports', value: '0', note: 'All clear', icon: CheckCircle2 },
+                    ].map((m) => (
                       <div
-                        key={row.ref}
-                        className="flex items-center justify-between py-2.5"
+                        key={m.label}
+                        className="rounded-2xl border border-hairline bg-white p-4"
                       >
-                        <span className="font-semibold text-obsidian">
-                          {row.name}
-                        </span>
-                        <span className="font-mono text-slate-ink">{row.ref}</span>
-                        <span className="hidden text-slate-ink sm:inline">
-                          {row.col}
-                        </span>
-                        <span className="rounded-full bg-sage/35 px-2.5 py-0.5 text-[10px] font-semibold text-sage-deep">
-                          {row.status}
-                        </span>
+                        <div className="flex items-center justify-between">
+                          <m.icon className="h-4 w-4 text-bronze-dark" />
+                          <span className="rounded-full bg-sage/35 px-2 py-0.5 text-[10px] font-semibold text-sage-deep">
+                            {m.note}
+                          </span>
+                        </div>
+                        <p className="mt-3 text-[11px] text-slate-ink">{m.label}</p>
+                        <p className="font-editorial text-2xl font-extrabold text-obsidian">
+                          {m.value}
+                        </p>
                       </div>
                     ))}
+                  </div>
+
+                  <div className="mt-4 rounded-2xl border border-hairline bg-white p-5">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-display font-bold text-obsidian">
+                        Sample Product Registry (Fictional)
+                      </span>
+                      <span className="font-mono text-[11px] text-slate-ink">
+                        Multi-tenant RLS
+                      </span>
+                    </div>
+                    <div className="mt-3 divide-y divide-hairline/70 text-xs">
+                      {[
+                        { name: 'Night Shift Tee (01/50)', ref: 'EKO-001', col: 'Night Shift', status: 'Published' },
+                        { name: 'Yaba Heavy Hoodie', ref: 'EKO-002', col: 'Night Shift', status: 'Published' },
+                        { name: 'Canvas Utility Tote', ref: 'EKO-003', col: 'Objects 01', status: 'Published' },
+                      ].map((row) => (
+                        <div
+                          key={row.ref}
+                          className="flex items-center justify-between py-2.5"
+                        >
+                          <span className="font-semibold text-obsidian">
+                            {row.name}
+                          </span>
+                          <span className="font-mono text-slate-ink">{row.ref}</span>
+                          <span className="hidden text-slate-ink sm:inline">
+                            {row.col}
+                          </span>
+                          <span className="rounded-full bg-sage/35 px-2.5 py-0.5 text-[10px] font-semibold text-sage-deep">
+                            {row.status}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
           </Reveal>
         </div>
       </section>
 
-      {/* Solutions */}
-      <section
-        id="solutions"
-        className="border-t border-hairline bg-white py-20"
-      >
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-bronze-dark">
-                Multi-Category Ready
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-obsidian sm:text-4xl">
-                Built for fashion first—ready for every physical product.
-              </h2>
-            </div>
-            <Link
-              href="/login"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-obsidian hover:text-bronze-dark"
-            >
-              Launch your workspace
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                title: 'Smart Clothing',
-                desc: 'Woven labels, heat-seal tags, and hangtags for contemporary streetwear and luxury houses.',
-              },
-              {
-                title: 'Footwear',
-                desc: 'Embedded tags connecting limited-edition sneakers and handcrafted shoes to edition records.',
-              },
-              {
-                title: 'Bags & Accessories',
-                desc: 'Discreet leather-embedded chips carrying provenance, care guides, and brand storytelling.',
-              },
-              {
-                title: 'Premium Packaging',
-                desc: 'Connected boxes for cosmetics, fragrances, and electronics with real-time scan insights.',
-              },
-            ].map((s) => (
-              <div
-                key={s.title}
-                className="rounded-2xl border border-hairline bg-ivory/50 p-6 transition hover:border-bronze/60 hover:bg-white"
-              >
-                <Sparkles className="h-5 w-5 text-bronze-dark" />
-                <h3 className="mt-4 font-display text-base font-bold text-obsidian">
-                  {s.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-ink">
-                  {s.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Honest Hardware Security Tiers */}
+      {/* Honest Hardware Security Tiers (Clear Technical English) */}
       <section
         id="security"
-        className="border-t border-hairline bg-obsidian py-20 text-ivory"
+        className="film-grain border-t border-white/10 bg-obsidian py-20 text-ivory"
       >
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-bronze">
-              Honest by Design
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-bronze">
+              Honest Security Architecture
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-              Accurate trust claims that match your NFC silicon.
+            <h2 className="font-editorial mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Clear trust claims that match your NFC hardware.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-ivory/70">
-              We never claim a static URL proves cryptographic authenticity.
-              Standard NTAG215 tags confirm database registration; cryptographic
-              anti-clone verification activates with NTAG424 DNA hardware.
+              Basic NFC chips (such as NTAG215) store a static URL and do not
+              prevent tag cloning. TapMark clearly distinguishes database registry
+              verification from cryptographic anti-clone hardware.
             </p>
           </div>
 
@@ -502,7 +422,7 @@ export default function HomePage() {
                 chip: 'NTAG213 / NTAG215 / NTAG216',
                 points: [
                   '256-bit random URL tokens stored as SHA-256 hashes',
-                  'Clear "Registered in product database" status',
+                  'Displays "Registered in product database" — never fake cryptographic claims',
                   'Instant tag revocation & customer issue reporting',
                 ],
                 highlight: true,
@@ -525,7 +445,7 @@ export default function HomePage() {
                 points: [
                   'Dynamic cryptographic message on every physical tap',
                   'Server-side replay and clone rejection',
-                  'Hardware-backed authenticity badge',
+                  'Hardware-backed authenticity verification',
                 ],
                 highlight: false,
               },
@@ -564,18 +484,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Transparent Nigerian Pricing */}
-      <section id="pricing" className="border-t border-hairline py-20">
-        <div className="mx-auto max-w-6xl px-6">
+      {/* Transparent Nigerian Pricing (Clear English) */}
+      <section id="pricing" className="border-t border-hairline bg-ivory py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-bronze-dark">
-              Accessible Pricing
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-bronze-dark">
+              Transparent Pricing
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-obsidian sm:text-4xl">
-              Built for Nigerian &amp; global independent brands.
+            <h2 className="font-editorial mt-3 text-3xl font-extrabold tracking-tight text-obsidian sm:text-4xl">
+              Affordable plans for independent &amp; growing brands.
             </h2>
             <p className="mt-3 text-sm text-slate-ink">
-              Start free while testing your first physical NTAG215 cards. Paid
+              Start free while testing your first physical NTAG215 tags. Paid
               billing activates only when you scale beyond your pilot.
             </p>
           </div>
@@ -609,7 +529,7 @@ export default function HomePage() {
                     {plan.tagline}
                   </p>
                   <div className="mt-5 flex items-baseline gap-1">
-                    <span className="font-display text-3xl font-extrabold">
+                    <span className="font-editorial text-3xl font-extrabold">
                       {plan.price}
                     </span>
                     <span
@@ -642,7 +562,7 @@ export default function HomePage() {
                 </div>
 
                 <Link
-                  href="/login"
+                  href="/dashboard"
                   className={`mt-8 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold transition ${
                     plan.featured
                       ? 'bg-bronze text-obsidian hover:bg-bronze/90'
@@ -658,15 +578,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Technical Resources Preview (SEO / AEO / GEO) */}
+      {/* Technical Resources Preview */}
       <section className="border-t border-hairline bg-white py-20">
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-sage-deep">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-sage-deep">
                 Technical Guides
               </p>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-obsidian">
+              <h2 className="font-editorial mt-3 text-3xl font-extrabold tracking-tight text-obsidian">
                 Learn NFC product identity without the hype.
               </h2>
             </div>
@@ -710,11 +630,11 @@ export default function HomePage() {
 
       {/* Answer-First Technical FAQ */}
       <section className="border-t border-hairline bg-ivory py-20">
-        <div className="mx-auto max-w-4xl px-6">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-bronze-dark">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-bronze-dark">
             Technical FAQ
           </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-obsidian">
+          <h2 className="font-editorial mt-3 text-3xl font-extrabold tracking-tight text-obsidian">
             Straight answers about NFC product identity.
           </h2>
           <div className="mt-8 divide-y divide-hairline border-y border-hairline">
@@ -732,21 +652,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Final CTA Banner */}
-      <section className="border-t border-hairline bg-obsidian py-16 text-ivory">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 md:flex-row md:items-center">
+      {/* Final Lagos Night CTA Banner */}
+      <section className="film-grain border-t border-white/10 bg-obsidian py-16 text-ivory">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center">
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-bronze">
-              Ready for AYO-001?
+            <p className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-bronze">
+              <Sparkles className="h-3.5 w-3.5" />
+              Ready for your next drop?
             </p>
-            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
-              Register your first product before your NFC cards arrive.
+            <h2 className="font-editorial mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
+              Register edition 01/50 before your NFC labels arrive.
             </h2>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
-              href="/login"
-              className="inline-flex items-center gap-2 rounded-xl bg-bronze px-6 py-3.5 text-sm font-bold text-obsidian transition hover:bg-bronze/90"
+              href="/dashboard"
+              className="inline-flex items-center gap-2 rounded-xl bg-bronze px-6 py-3.5 text-sm font-extrabold text-obsidian transition hover:bg-bronze/90"
             >
               Open brand workspace
               <ArrowRight className="h-4 w-4" />
@@ -755,17 +676,17 @@ export default function HomePage() {
               href="/demo"
               className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 text-sm font-semibold text-ivory transition hover:bg-white/10"
             >
-              Explore demo
+              Try tap page demo
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Editorial Footer */}
+      {/* Footer */}
       <footer className="border-t border-hairline bg-ivory py-12">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 text-xs text-slate-ink md:grid-cols-4">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 text-xs text-slate-ink sm:px-6 md:grid-cols-4">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2 font-display text-base font-extrabold text-obsidian">
+            <div className="flex items-center gap-2 font-editorial text-base font-extrabold text-obsidian">
               <Radio className="h-4 w-4 text-bronze-dark" />
               {BRAND.name}
               <span className="text-bronze">.</span>
@@ -780,8 +701,8 @@ export default function HomePage() {
             </p>
             <ul className="mt-3 space-y-2">
               <li>
-                <a href="#how-it-works" className="hover:text-obsidian">
-                  How it works
+                <a href="#story" className="hover:text-obsidian">
+                  01/50 Scroll Story
                 </a>
               </li>
               <li>
@@ -791,11 +712,11 @@ export default function HomePage() {
               </li>
               <li>
                 <Link href="/demo" className="hover:text-obsidian">
-                  Interactive Demo
+                  Interactive Tap Demo
                 </Link>
               </li>
               <li>
-                <Link href="/login" className="hover:text-obsidian">
+                <Link href="/dashboard" className="hover:text-obsidian">
                   Brand Portal
                 </Link>
               </li>
