@@ -1,7 +1,16 @@
 'use client';
 
 import { useActionState, useState } from 'react';
-import { Check, Copy, ExternalLink, Package, Radio, ShieldAlert } from 'lucide-react';
+import {
+  Check,
+  Copy,
+  ExternalLink,
+  Link2,
+  Loader2,
+  Package,
+  Radio,
+  ShieldAlert,
+} from 'lucide-react';
 import ImageUploadField from '@/components/ImageUploadField';
 import { createTagAction, type TagActionState } from './actions';
 
@@ -14,12 +23,21 @@ type ProductOption = {
   image_url: string | null;
 };
 
+type BrandLinks = {
+  website_url?: string | null;
+  linktree_url?: string | null;
+  instagram_url?: string | null;
+  tiktok_url?: string | null;
+};
+
 export default function TagCreator({
   organizationId,
   products,
+  brandLinks,
 }: {
   organizationId: string;
   products: ProductOption[];
+  brandLinks?: BrandLinks | null;
 }) {
   const [state, action, pending] = useActionState(createTagAction, initial);
   const [selectedId, setSelectedId] = useState('');
@@ -113,9 +131,16 @@ export default function TagCreator({
               <button
                 type="submit"
                 disabled={pending}
-                className="w-full rounded-xl bg-obsidian px-4 py-2.5 text-sm font-semibold text-ivory transition hover:bg-obsidian-soft disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-obsidian px-4 py-2.5 text-sm font-semibold text-ivory transition hover:bg-obsidian-soft disabled:opacity-60"
               >
-                {pending ? 'Generating…' : 'Generate URL'}
+                {pending ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin text-bronze" />
+                    Creating…
+                  </>
+                ) : (
+                  'Generate URL'
+                )}
               </button>
             </div>
           </div>
@@ -158,6 +183,64 @@ export default function TagCreator({
                   organizationId={organizationId}
                   folder="products"
                   defaultValue={selectedProduct?.image_url || ''}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Brand Website, Linktree, Instagram & TikTok Links */}
+          <div className="rounded-2xl border border-hairline bg-ivory/45 p-4">
+            <div className="mb-3 flex items-center gap-2 text-xs font-bold text-obsidian">
+              <Link2 className="h-4 w-4 text-bronze-dark" />
+              Brand Links Shown When Customer Taps This Tag (optional)
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div>
+                <label className="mb-1 block text-[11px] font-semibold text-obsidian">
+                  Website URL
+                </label>
+                <input
+                  name="website_url"
+                  type="url"
+                  defaultValue={brandLinks?.website_url || ''}
+                  placeholder="https://yourbrand.com"
+                  className="w-full rounded-xl border border-hairline bg-white px-3 py-2 text-xs outline-none focus:border-obsidian"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-[11px] font-semibold text-obsidian">
+                  Linktree / Bio Link
+                </label>
+                <input
+                  name="linktree_url"
+                  type="url"
+                  defaultValue={brandLinks?.linktree_url || ''}
+                  placeholder="https://linktr.ee/brand"
+                  className="w-full rounded-xl border border-hairline bg-white px-3 py-2 text-xs outline-none focus:border-obsidian"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-[11px] font-semibold text-obsidian">
+                  Instagram URL
+                </label>
+                <input
+                  name="instagram_url"
+                  type="url"
+                  defaultValue={brandLinks?.instagram_url || ''}
+                  placeholder="https://instagram.com/brand"
+                  className="w-full rounded-xl border border-hairline bg-white px-3 py-2 text-xs outline-none focus:border-obsidian"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-[11px] font-semibold text-obsidian">
+                  TikTok URL
+                </label>
+                <input
+                  name="tiktok_url"
+                  type="url"
+                  defaultValue={brandLinks?.tiktok_url || ''}
+                  placeholder="https://tiktok.com/@brand"
+                  className="w-full rounded-xl border border-hairline bg-white px-3 py-2 text-xs outline-none focus:border-obsidian"
                 />
               </div>
             </div>

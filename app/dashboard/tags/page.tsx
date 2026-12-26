@@ -40,6 +40,7 @@ export default async function TagsPage() {
       <TagCreator
         organizationId={workspace.organizationId}
         products={productList}
+        brandLinks={workspace.brandProfile}
       />
 
       <div className="rounded-2xl border border-hairline bg-white p-6">

@@ -5,6 +5,14 @@ import { z } from 'zod';
 import { createClient } from '@/lib/supabase/server';
 import { requireWorkspace } from '@/lib/workspace';
 
+export type ProductActionState = {
+  error?: string;
+  success?: {
+    name: string;
+    productRef: string;
+  };
+};
+
 const productSchema = z.object({
   name: z.string().trim().min(1, 'Product name is required').max(120),
   product_ref: z
@@ -22,7 +30,10 @@ const productSchema = z.object({
   product_url: z.string().trim().url().optional().or(z.literal('')),
 });
 
-export async function createProduct(formData: FormData) {
+export async function createProductAction(
+  _prev: ProductActionState,
+  formData: FormData
+): Promise<ProductActionState> {
   const workspace = await requireWorkspace();
   const parsed = productSchema.safeParse({
     name: formData.get('name'),
@@ -37,16 +48,19 @@ export async function createProduct(formData: FormData) {
   });
 
   if (!parsed.success) {
-    throw new Error(parsed.error.issues[0]?.message || 'Invalid product details.');
+    return {
+      error: parsed.error.issues[0]?.message || 'Please check your product details.',
+    };
   }
 
+  const normalizedRef = parsed.data.product_ref.toUpperCase();
   const supabase = await createClient();
   const { data: created, error } = await supabase
     .from('products')
     .insert({
       organization_id: workspace.organizationId,
       name: parsed.data.name,
-      product_ref: parsed.data.product_ref.toUpperCase(),
+      product_ref: normalizedRef,
       category: parsed.data.category,
       collection_id: parsed.data.collection_id || null,
       description: parsed.data.description || null,
@@ -61,7 +75,12 @@ export async function createProduct(formData: FormData) {
     .single();
 
   if (error) {
-    throw new Error(error.message);
+    if (error.code === '23505') {
+      return {
+        error: `Product reference "${normalizedRef}" already exists in your workspace. Try a different reference.`,
+      };
+    }
+    return { error: error.message };
   }
 
   await supabase.from('audit_logs').insert({
@@ -70,12 +89,19 @@ export async function createProduct(formData: FormData) {
     action: 'product.created',
     entity_type: 'product',
     entity_id: created?.id ?? null,
-    metadata: { product_ref: parsed.data.product_ref.toUpperCase(), name: parsed.data.name },
+    metadata: { product_ref: normalizedRef, name: parsed.data.name },
   });
 
   revalidatePath('/dashboard');
   revalidatePath('/dashboard/products');
   revalidatePath('/dashboard/tags');
+
+  return {
+    success: {
+      name: parsed.data.name,
+      productRef: normalizedRef,
+    },
+  };
 }
 
 export async function updateProductStatus(formData: FormData) {

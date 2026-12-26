@@ -25,6 +25,15 @@ export async function createTagAction(
   const safeImageUrl =
     rawImageUrl && /^https?:\/\//i.test(rawImageUrl) ? rawImageUrl : null;
 
+  const cleanUrl = (key: string) => {
+    const val = String(formData.get(key) || '').trim();
+    return val && /^https?:\/\//i.test(val) ? val : null;
+  };
+  const websiteUrl = cleanUrl('website_url');
+  const linktreeUrl = cleanUrl('linktree_url');
+  const instagramUrl = cleanUrl('instagram_url');
+  const tiktokUrl = cleanUrl('tiktok_url');
+
   if (!productId) {
     return { error: 'Choose a product first.' };
   }
@@ -93,6 +102,22 @@ export async function createTagAction(
     .update(productUpdate)
     .eq('id', product.id)
     .eq('organization_id', workspace.organizationId);
+
+  // If brand social/website links were entered while generating the tag, save them to brand_profiles
+  if (websiteUrl || linktreeUrl || instagramUrl || tiktokUrl) {
+    const brandPatch: Record<string, string> = {
+      updated_at: new Date().toISOString(),
+    };
+    if (websiteUrl) brandPatch.website_url = websiteUrl;
+    if (linktreeUrl) brandPatch.linktree_url = linktreeUrl;
+    if (instagramUrl) brandPatch.instagram_url = instagramUrl;
+    if (tiktokUrl) brandPatch.tiktok_url = tiktokUrl;
+
+    await supabase
+      .from('brand_profiles')
+      .update(brandPatch)
+      .eq('organization_id', workspace.organizationId);
+  }
 
   await supabase.from('audit_logs').insert({
     organization_id: workspace.organizationId,

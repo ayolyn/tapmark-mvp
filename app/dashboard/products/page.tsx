@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import { Package, Plus, Search, Tag } from 'lucide-react';
+import { Package, Search, Tag } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { requireWorkspace } from '@/lib/workspace';
-import ImageUploadField from '@/components/ImageUploadField';
-import { createProduct, updateProductStatus } from './actions';
+import ProductCreator from './ProductCreator';
+import { updateProductStatus } from './actions';
 
 export default async function ProductsPage({
   searchParams,
@@ -61,155 +61,11 @@ export default async function ProductsPage({
         </Link>
       </div>
 
-      {/* Add Product Card */}
-      <div className="rounded-2xl border border-hairline bg-white p-6">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-ivory text-obsidian">
-            <Plus className="h-4 w-4" />
-          </div>
-          <div>
-            <h2 className="font-display text-base font-bold text-obsidian">
-              Register a new product
-            </h2>
-            <p className="text-xs text-slate-ink">
-              Create a digital record (e.g. Essential Tee · AYO-001) with a garment
-              photo ready to link to an NFC tag.
-            </p>
-          </div>
-        </div>
-
-        <form
-          action={createProduct}
-          className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
-        >
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-obsidian">
-              Product Name *
-            </label>
-            <input
-              name="name"
-              required
-              maxLength={120}
-              placeholder="Essential Tee"
-              className="w-full rounded-xl border border-hairline bg-ivory/40 px-3.5 py-2.5 text-sm outline-none focus:border-obsidian focus:bg-white"
-            />
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-obsidian">
-              Product Reference *
-            </label>
-            <input
-              name="product_ref"
-              required
-              maxLength={40}
-              placeholder="AYO-001"
-              className="w-full rounded-xl border border-hairline bg-ivory/40 px-3.5 py-2.5 font-mono text-sm uppercase outline-none focus:border-obsidian focus:bg-white"
-            />
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-obsidian">
-              Category
-            </label>
-            <select
-              name="category"
-              defaultValue="Apparel"
-              className="w-full rounded-xl border border-hairline bg-ivory/40 px-3.5 py-2.5 text-sm outline-none focus:border-obsidian focus:bg-white"
-            >
-              <option value="Apparel">Apparel</option>
-              <option value="Footwear">Footwear</option>
-              <option value="Bags & Accessories">Bags &amp; Accessories</option>
-              <option value="Packaging">Packaging</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-obsidian">
-              Collection
-            </label>
-            <select
-              name="collection_id"
-              defaultValue=""
-              className="w-full rounded-xl border border-hairline bg-ivory/40 px-3.5 py-2.5 text-sm outline-none focus:border-obsidian focus:bg-white"
-            >
-              <option value="">No collection</option>
-              {collectionList.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="md:col-span-2">
-            <label className="mb-1.5 block text-xs font-semibold text-obsidian">
-              Description
-            </label>
-            <input
-              name="description"
-              maxLength={1000}
-              placeholder="Heavyweight 280gsm combed cotton tee designed in Lagos."
-              className="w-full rounded-xl border border-hairline bg-ivory/40 px-3.5 py-2.5 text-sm outline-none focus:border-obsidian focus:bg-white"
-            />
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-obsidian">
-              Material &amp; Composition
-            </label>
-            <input
-              name="material_info"
-              maxLength={500}
-              placeholder="100% Organic Cotton · 280gsm"
-              className="w-full rounded-xl border border-hairline bg-ivory/40 px-3.5 py-2.5 text-sm outline-none focus:border-obsidian focus:bg-white"
-            />
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-obsidian">
-              Care Instructions
-            </label>
-            <input
-              name="care_instructions"
-              maxLength={500}
-              placeholder="Wash cold inside-out. Do not iron NFC label."
-              className="w-full rounded-xl border border-hairline bg-ivory/40 px-3.5 py-2.5 text-sm outline-none focus:border-obsidian focus:bg-white"
-            />
-          </div>
-
-          <div className="md:col-span-2 lg:col-span-2">
-            <ImageUploadField
-              name="image_url"
-              label="Product Photo (upload or paste URL)"
-              organizationId={workspace.organizationId}
-              folder="products"
-            />
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-obsidian">
-              Product / Shop Link (optional)
-            </label>
-            <input
-              name="product_url"
-              type="url"
-              placeholder="https://yourstore.com/ayo-001"
-              className="w-full rounded-xl border border-hairline bg-ivory/40 px-3.5 py-2.5 text-sm outline-none focus:border-obsidian focus:bg-white"
-            />
-          </div>
-
-          <div className="flex items-end">
-            <button
-              type="submit"
-              className="w-full rounded-xl bg-obsidian px-4 py-2.5 text-sm font-semibold text-ivory transition hover:bg-obsidian-soft"
-            >
-              Add Product
-            </button>
-          </div>
-        </form>
-      </div>
+      {/* Add Product Card with live loading & feedback */}
+      <ProductCreator
+        organizationId={workspace.organizationId}
+        collections={collectionList}
+      />
 
       {/* Product Registry Table */}
       <div className="rounded-2xl border border-hairline bg-white p-6">
