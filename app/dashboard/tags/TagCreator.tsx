@@ -1,18 +1,31 @@
 'use client';
 
 import { useActionState, useState } from 'react';
-import { Check, Copy, ExternalLink, Radio, ShieldAlert } from 'lucide-react';
+import { Check, Copy, ExternalLink, Package, Radio, ShieldAlert } from 'lucide-react';
+import ImageUploadField from '@/components/ImageUploadField';
 import { createTagAction, type TagActionState } from './actions';
 
 const initial: TagActionState = {};
 
+type ProductOption = {
+  id: string;
+  name: string;
+  product_ref: string;
+  image_url: string | null;
+};
+
 export default function TagCreator({
+  organizationId,
   products,
 }: {
-  products: { id: string; name: string; product_ref: string }[];
+  organizationId: string;
+  products: ProductOption[];
 }) {
   const [state, action, pending] = useActionState(createTagAction, initial);
+  const [selectedId, setSelectedId] = useState('');
   const [copied, setCopied] = useState(false);
+
+  const selectedProduct = products.find((p) => p.id === selectedId) ?? null;
 
   async function handleCopy(url: string) {
     await navigator.clipboard.writeText(url);
@@ -21,9 +34,9 @@ export default function TagCreator({
   }
 
   return (
-    <div className="rounded-2xl border border-hairline bg-white p-6">
+    <div className="rounded-2xl border border-hairline bg-white p-5 sm:p-6">
       <div className="flex items-center gap-2.5">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-obsidian text-bronze">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-obsidian text-bronze">
           <Radio className="h-4 w-4" />
         </div>
         <div>
@@ -31,80 +44,123 @@ export default function TagCreator({
             Generate an NFC Tag URL
           </h2>
           <p className="text-xs text-slate-ink">
-            Creates a 256-bit high-entropy verification URL stored only as a SHA-256
-            hash. Copy it immediately to write onto your NTAG215 card.
+            Pick a garment, optionally attach or update its photo, and generate a
+            256-bit verification link for your NTAG215 collar tag.
           </p>
         </div>
       </div>
 
       {products.length === 0 ? (
         <div className="mt-5 rounded-xl border border-dashed border-hairline bg-ivory/60 px-4 py-4 text-xs text-slate-ink">
-          Register at least one product (e.g. <strong>AYO-001</strong>) in the
-          Products tab before generating an NFC tag link.
+          Register at least one product in the Products tab before generating an
+          NFC tag link.
         </div>
       ) : (
-        <form
-          action={action}
-          className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end"
-        >
-          <div className="md:col-span-5">
-            <label className="mb-1.5 block text-xs font-semibold text-obsidian">
-              Product *
-            </label>
-            <select
-              name="product_id"
-              required
-              defaultValue=""
-              className="w-full rounded-xl border border-hairline bg-ivory/40 px-3.5 py-2.5 text-sm outline-none focus:border-obsidian focus:bg-white"
-            >
-              <option value="" disabled>
-                Select product to assign
-              </option>
-              {products.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name} ({p.product_ref})
+        <form action={action} className="mt-5 space-y-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-5">
+              <label className="mb-1.5 block text-xs font-semibold text-obsidian">
+                Garment / Product *
+              </label>
+              <select
+                name="product_id"
+                required
+                value={selectedId}
+                onChange={(e) => setSelectedId(e.target.value)}
+                className="w-full rounded-xl border border-hairline bg-ivory/40 px-3.5 py-2.5 text-sm outline-none focus:border-obsidian focus:bg-white"
+              >
+                <option value="" disabled>
+                  Select product to assign
                 </option>
-              ))}
-            </select>
+                {products.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name} ({p.product_ref})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="md:col-span-3">
+              <label className="mb-1.5 block text-xs font-semibold text-obsidian">
+                Chip Type
+              </label>
+              <select
+                name="chip_type"
+                defaultValue="NTAG215"
+                className="w-full rounded-xl border border-hairline bg-ivory/40 px-3.5 py-2.5 text-sm outline-none focus:border-obsidian focus:bg-white"
+              >
+                <option value="NTAG215">NTAG215 (Standard)</option>
+                <option value="NTAG213">NTAG213</option>
+                <option value="NTAG216">NTAG216</option>
+                <option value="NTAG424_DNA">NTAG424 DNA</option>
+                <option value="unknown">Unknown</option>
+              </select>
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="mb-1.5 block text-xs font-semibold text-obsidian">
+                Tag Label
+              </label>
+              <input
+                name="tag_label"
+                maxLength={60}
+                placeholder="Collar #01"
+                className="w-full rounded-xl border border-hairline bg-ivory/40 px-3.5 py-2.5 text-sm outline-none focus:border-obsidian focus:bg-white"
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <button
+                type="submit"
+                disabled={pending}
+                className="w-full rounded-xl bg-obsidian px-4 py-2.5 text-sm font-semibold text-ivory transition hover:bg-obsidian-soft disabled:opacity-60"
+              >
+                {pending ? 'Generating…' : 'Generate URL'}
+              </button>
+            </div>
           </div>
 
-          <div className="md:col-span-3">
-            <label className="mb-1.5 block text-xs font-semibold text-obsidian">
-              Chip Type
-            </label>
-            <select
-              name="chip_type"
-              defaultValue="NTAG215"
-              className="w-full rounded-xl border border-hairline bg-ivory/40 px-3.5 py-2.5 text-sm outline-none focus:border-obsidian focus:bg-white"
-            >
-              <option value="NTAG215">NTAG215 (Standard)</option>
-              <option value="NTAG213">NTAG213</option>
-              <option value="NTAG216">NTAG216</option>
-              <option value="NTAG424_DNA">NTAG424 DNA</option>
-              <option value="unknown">Unknown</option>
-            </select>
-          </div>
+          {/* Garment Image Upload / Preview Right Inside Tag Flow */}
+          <div className="rounded-2xl border border-hairline bg-ivory/45 p-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              {selectedProduct && (
+                <div className="flex shrink-0 items-center gap-2.5 pr-2">
+                  {selectedProduct.image_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={selectedProduct.image_url}
+                      alt={selectedProduct.name}
+                      className="h-12 w-12 rounded-xl border border-hairline object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-slate-ink ring-1 ring-hairline">
+                      <Package className="h-4 w-4" />
+                    </div>
+                  )}
+                  <div className="text-xs">
+                    <p className="font-semibold text-obsidian">
+                      {selectedProduct.name}
+                    </p>
+                    <p className="font-mono text-[10px] text-slate-ink">
+                      {selectedProduct.image_url
+                        ? 'Current cloth photo'
+                        : 'No photo yet'}
+                    </p>
+                  </div>
+                </div>
+              )}
 
-          <div className="md:col-span-2">
-            <label className="mb-1.5 block text-xs font-semibold text-obsidian">
-              Label (optional)
-            </label>
-            <input
-              name="tag_label"
-              maxLength={60}
-              placeholder="Card #01"
-              className="w-full rounded-xl border border-hairline bg-ivory/40 px-3.5 py-2.5 text-sm outline-none focus:border-obsidian focus:bg-white"
-            />
-          </div>
-
-          <div className="md:col-span-2">
-            <button
-              type="submit"
-              disabled={pending}
-              className="w-full rounded-xl bg-obsidian px-4 py-2.5 text-sm font-semibold text-ivory transition hover:bg-obsidian-soft disabled:opacity-60"
-            >
-              {pending ? 'Generating…' : 'Generate URL'}
-            </button>
+              <div className="flex-1">
+                <ImageUploadField
+                  key={selectedId || 'default'}
+                  name="image_url"
+                  label="Cloth / Garment Photo (optional — saves to this product)"
+                  organizationId={organizationId}
+                  folder="products"
+                  defaultValue={selectedProduct?.image_url || ''}
+                />
+              </div>
+            </div>
           </div>
         </form>
       )}
@@ -171,8 +227,9 @@ export default function TagCreator({
 
           <p className="mt-3 text-[11px] leading-relaxed text-sage-deep">
             <strong>Important:</strong> Copy this URL now. For security, only its
-            SHA-256 hash is saved in the database, so this raw link cannot be shown
-            again. Write it as a URI record to your NTAG215 card using NFC Tools.
+            SHA-256 hash is saved in the database, so this raw link cannot be
+            shown again. Write it as a URI record to your NTAG215 tag using NFC
+            Tools.
           </p>
         </div>
       )}

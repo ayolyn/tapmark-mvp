@@ -21,6 +21,9 @@ export async function createTagAction(
   const productId = String(formData.get('product_id') || '');
   const chipType = String(formData.get('chip_type') || 'NTAG215');
   const tagLabel = String(formData.get('tag_label') || '').trim().slice(0, 60);
+  const rawImageUrl = String(formData.get('image_url') || '').trim();
+  const safeImageUrl =
+    rawImageUrl && /^https?:\/\//i.test(rawImageUrl) ? rawImageUrl : null;
 
   if (!productId) {
     return { error: 'Choose a product first.' };
@@ -77,9 +80,17 @@ export async function createTagAction(
     return { error: assignmentError.message };
   }
 
+  const productUpdate: { status: string; updated_at: string; image_url?: string } = {
+    status: 'published',
+    updated_at: new Date().toISOString(),
+  };
+  if (safeImageUrl) {
+    productUpdate.image_url = safeImageUrl;
+  }
+
   await supabase
     .from('products')
-    .update({ status: 'published', updated_at: new Date().toISOString() })
+    .update(productUpdate)
     .eq('id', product.id)
     .eq('organization_id', workspace.organizationId);
 
